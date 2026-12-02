@@ -122,6 +122,7 @@
   var lastFrame = 0, fps = 0, fpsAcc = 0, fpsN = 0;
   var paused = false, muted = false;
   var restartGuard = 0, clearTimer = 0;
+  var storyAuto = 0;
   var autoFire = false;
 
   var hero = { x: 0, y: 0, dir: 1, walk: 0 };
@@ -458,12 +459,14 @@
     buildLevel(0);
     phase = 'story';
     storyIndex = 0;
+    storyAuto = 0;
   }
 
   function advanceStory() {
     var lv = curLevel();
     var stories = lv.stories || [];
     storyIndex++;
+    storyAuto = 0;
     if (storyIndex >= stories.length) {
       phase = 'playing';
       startBgm(lv.music);
@@ -475,6 +478,7 @@
     if (levelIndex >= LEVELS.length) { endRun(true); return; }
     buildLevel(levelIndex);
     storyIndex = 0;
+    storyAuto = 0;
     phase = 'story';
     stopBgm();
   }
@@ -536,6 +540,13 @@
   function update(dt) {
     if (restartGuard > 0) restartGuard -= dt;
     updateFx(dt);
+
+    // 剧情简报：自动翻页，也可点击/按键提前跳过
+    if (phase === 'story') {
+      storyAuto += dt;
+      if (storyAuto >= 3.2) advanceStory();
+      return;
+    }
     if (phase !== 'playing') return;
 
     timeLeft -= dt; elapsed += dt;
@@ -1420,6 +1431,7 @@
     if (fpsAcc >= 0.5) { fps = Math.round(fpsN / fpsAcc); fpsN = 0; fpsAcc = 0; }
 
     if (!paused) update(dt);
+    else updateFx(dt);
     render();
   }
 
@@ -1662,18 +1674,17 @@
   canvas.addEventListener('pointercancel', releasePointer);
   canvas.addEventListener('pointerleave', releasePointer);
 
+  // 失焦时只清空按键，不强制暂停（否则自动化/切窗会让游戏停住）
   window.addEventListener('blur', function () {
     keys = Object.create(null);
     joystick = null;
     autoFire = false;
-    if (phase === 'playing') paused = true;
   });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       keys = Object.create(null);
       joystick = null;
       autoFire = false;
-      if (phase === 'playing') paused = true;
     }
   });
 

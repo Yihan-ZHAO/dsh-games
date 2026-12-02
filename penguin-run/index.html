@@ -115,6 +115,36 @@
   var particles = [];
   var floaters = [];
   var joystick = null;     // { id, ox, oy, dx, dy } in CSS px
+  var buttonPointers = Object.create(null); // pointerId -> button id while a finger rests on a UI button
+  var buttonFlash = Object.create(null);    // button id -> seconds of "pressed" highlight left
+  // 'auto' follows the screen shape; 'portrait'/'landscape' lock the world.
+  var ORIENT_MODES = ['auto', 'portrait', 'landscape'];
+  var orientationMode = loadOrientation();
+  var buttons = [];        // hit-testable UI buttons, rebuilt every frame in CSS px
+
+  function loadOrientation() {
+    var fromRules = (GAME.rules && GAME.rules.orientation) || GAME.orientation;
+    if (ORIENT_MODES.indexOf(fromRules) >= 0) return fromRules;
+    try {
+      var saved = window.localStorage && window.localStorage.getItem('penguin-run-orientation');
+      if (ORIENT_MODES.indexOf(saved) >= 0) return saved;
+    } catch (e) { /* private mode / no storage: stay auto */ }
+    return 'auto';
+  }
+
+  function saveOrientation(mode) {
+    try {
+      if (window.localStorage) window.localStorage.setItem('penguin-run-orientation', mode);
+    } catch (e) { /* ignore */ }
+  }
+
+  function cycleOrientation() {
+    var next = ORIENT_MODES[(ORIENT_MODES.indexOf(orientationMode) + 1) % ORIENT_MODES.length];
+    orientationMode = next;
+    saveOrientation(next);
+    resize();
+    sfx.blip();
+  }
 
   var keys = Object.create(null);
 
@@ -209,6 +239,7 @@
 
     // Global toggles.
     if (lower === 'm') { muted = !muted; return; }
+    if (lower === 't') { cycleOrientation(); return; }
     if ((lower === 'p' || lower === 'escape') && phase === 'playing') { paused = !paused; return; }
 
     // Any key starts / restarts (won & lost have a short guard).
@@ -510,6 +541,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawJoystick();
     drawHUD();
+    drawButtons();
     drawOverlay();
   }
 
@@ -669,6 +701,75 @@
     ctx.restore();
   }
 
+  function drawButtons() {
+    if (phase === 'title') return; // the title screen is one big start button
+    var cssW = canvas.width / dpr, cssH = canvas.height / dpr;
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var flash = buttonFlash[b.id] || 0;
+      if (flash > 0) buttonFlash[b.id] = Math.max(0, flash - 1 / 60);
+      var active = buttonPointers && Object.keys(buttonPointers).some(function (k) {
+        return buttonPointers[k] === b.id;
+      });
+      var lit = active || flash > 0;
+
+      ctx.save();
+      ctx.globalAlpha = lit ? 0.95 : 0.62;
+      ctx.fillStyle = lit ? 'rgba(159,232,255,0.9)' : 'rgba(12,28,40,0.72)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+      ctx.lineWidth = Math.max(1.5, b.r * 0.07);
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, TAU);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = lit ? '#06202e' : '#eaf8ff';
+      ctx.strokeStyle = ctx.fillStyle;
+      ctx.lineWidth = Math.max(2, b.r * 0.10);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+
+      if (b.icon === 'orient') {
+        // Two rounded rectangles: the shape the screen would take next.
+        var w2 = b.r * 0.62, h2 = b.r * 0.44;
+        ctx.strokeRect(-w2 / 2 + b.x - h2 * 0.6, -h2 / 2 + b.y - h2 * 0.3, h2 * 0.9, w2 * 0.78);
+        ctx.strokeRect(-w2 / 2 + b.x + h2 * 0.35, -h2 / 2 + b.y + h2 * 0.05, w2 * 0.95, h2 * 0.82);
+      } else if (b.icon === 'pause') {
+        var barW = b.r * 0.16, barH = b.r * 0.62, gap = b.r * 0.16;
+        if (paused) {
+          ctx.moveTo(b.x - b.r * 0.22, b.y - barH / 2);
+          ctx.lineTo(b.x + b.r * 0.34, b.y);
+          ctx.lineTo(b.x - b.r * 0.22, b.y + barH / 2);
+          ctx.closePath();
+        } else {
+          ctx.rect(b.x - gap - barW, b.y - barH / 2, barW, barH);
+          ctx.rect(b.x + gap, b.y - barH / 2, barW, barH);
+        }
+      } else if (b.icon === 'mute') {
+        var cr = b.r * 0.26;
+        ctx.moveTo(b.x - cr * 1.3, b.y - cr * 0.45);
+        ctx.lineTo(b.x - cr * 0.55, b.y - cr * 0.45);
+        ctx.lineTo(b.x + cr * 0.25, b.y - cr * 1.15);
+        ctx.lineTo(b.x + cr * 0.25, b.y + cr * 1.15);
+        ctx.lineTo(b.x - cr * 0.55, b.y + cr * 0.45);
+        ctx.lineTo(b.x - cr * 1.3, b.y + cr * 0.45);
+        ctx.closePath();
+        if (muted) {
+          ctx.moveTo(b.x + cr * 0.7, b.y - cr * 0.5);
+          ctx.lineTo(b.x + cr * 1.7, b.y + cr * 0.5);
+          ctx.moveTo(b.x + cr * 1.7, b.y - cr * 0.5);
+          ctx.lineTo(b.x + cr * 0.7, b.y + cr * 0.5);
+        } else {
+          ctx.moveTo(b.x + cr * 0.65, b.y - cr * 0.55);
+          ctx.quadraticCurveTo(b.x + cr * 1.35, b.y, b.x + cr * 0.65, b.y + cr * 0.55);
+        }
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
   function drawHUD() {
     var cssW = canvas.width / dpr, cssH = canvas.height / dpr;
     var s = clamp(Math.min(cssW, cssH) / 520, 0.85, 1.5);
@@ -757,8 +858,8 @@
       fitFont('Collect lanterns, avoid the spiky blobs!', 24 * s, maxW);
       ctx.fillText('Collect lanterns, avoid the spiky blobs!', cssW / 2, cssH * 0.46);
       ctx.fillStyle = '#d6f0d0';
-      fitFont('WASD / arrows or drag to move  \u00b7  P to pause  \u00b7  M to mute', 19 * s, maxW);
-      ctx.fillText('WASD / arrows or drag to move  \u00b7  P to pause  \u00b7  M to mute', cssW / 2, cssH * 0.56);
+      fitFont('WASD / arrows or drag to move  \u00b7  P pause  \u00b7  M mute  \u00b7  T rotate', 19 * s, maxW);
+      ctx.fillText('WASD / arrows or drag to move  \u00b7  P pause  \u00b7  M mute  \u00b7  T rotate', cssW / 2, cssH * 0.56);
       ctx.fillStyle = '#ffffff';
       fitFont('Press any key / tap to start', 22 * s, maxW, 'bold');
       ctx.fillText('Press any key / tap to start', cssW / 2, cssH * 0.68);
@@ -892,7 +993,7 @@
     canvas.style.height = cssH + 'px';
 
     var oldW = world.w, oldH = world.h;
-    var landscape = cssW >= cssH;
+    var landscape = worldIsLandscape(cssW, cssH);
     world.w = landscape ? 1280 : 720;
     world.h = landscape ? 720 : 1280;
 
@@ -905,6 +1006,14 @@
     fitScale = Math.min(cssW / world.w, cssH / world.h);
     ox = (cssW - world.w * fitScale) / 2;
     oy = (cssH - world.h * fitScale) / 2;
+    layoutButtons(cssW, cssH);
+  }
+
+  // 'auto' follows the screen; a lock keeps the world shape the player chose.
+  function worldIsLandscape(cssW, cssH) {
+    if (orientationMode === 'portrait') return false;
+    if (orientationMode === 'landscape') return true;
+    return cssW >= cssH;
   }
 
   function keepInBounds() {
@@ -920,13 +1029,56 @@
     }
   }
 
+  /* Pointer / touch: one thumb drags a virtual joystick, the other taps UI
+   * buttons. Pointer ids are tracked per finger so both work at once. */
+  function layoutButtons(cssW, cssH) {
+    var s = clamp(Math.min(cssW, cssH) / 520, 0.85, 1.5);
+    var r = 30 * s;              // button radius
+    var pad = 14 * s;
+    // Bottom-left stack would fight the joystick, so UI buttons live at the
+    // top-right, clear of the timer, and above the thumb zone.
+    var topY = pad + r + 30 * s;
+    buttons = [
+      { id: 'orient', x: cssW - pad - r, y: topY, r: r, icon: 'orient' },
+      { id: 'pause',  x: cssW - pad - r, y: topY + r * 2 + 10 * s, r: r, icon: 'pause' },
+      { id: 'mute',   x: cssW - pad - r, y: topY + (r * 2 + 10 * s) * 2, r: r, icon: 'mute' }
+    ];
+  }
+
+  function hitButton(x, y) {
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var dx = x - b.x, dy = y - b.y;
+      if (Math.sqrt(dx * dx + dy * dy) <= b.r * 1.25) return b;
+    }
+    return null;
+  }
+
+  function pressButton(id) {
+    buttonFlash[id] = 0.16;
+    if (id === 'orient') { cycleOrientation(); return; }
+    if (id === 'pause') {
+      if (phase === 'playing') paused = !paused;
+      return;
+    }
+    if (id === 'mute') { muted = !muted; return; }
+  }
+
   /* Pointer / touch: press-and-drag = virtual joystick. */
   canvas.addEventListener('pointerdown', function (e) {
     ensureAudio();
     if (canvas.focus) canvas.focus();
+    var b = hitButton(e.clientX, e.clientY);
+    if (b) {
+      buttonPointers[e.pointerId] = b.id;
+      pressButton(b.id);
+      e.preventDefault();
+      return;
+    }
     if (phase === 'title') { startGame(); return; }
     if (phase === 'won' || phase === 'lost') { if (restartGuard <= 0) startGame(); return; }
     if (phase === 'playing') {
+      if (paused) return;
       if (!joystick) {
         joystick = { id: e.pointerId, ox: e.clientX, oy: e.clientY, dx: 0, dy: 0 };
         try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
@@ -941,10 +1093,12 @@
     e.preventDefault();
   });
   function releasePointer(e) {
+    delete buttonPointers[e.pointerId];
     if (joystick && e.pointerId === joystick.id) joystick = null;
   }
   canvas.addEventListener('pointerup', releasePointer);
   canvas.addEventListener('pointercancel', releasePointer);
+  canvas.addEventListener('pointerleave', releasePointer);
 
   window.addEventListener('blur', function () {
     keys = Object.create(null);

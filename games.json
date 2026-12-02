@@ -3,7 +3,7 @@
   "version": 1,
   "name": "Yihan-ZHAO 的小游戏",
   "author": "Yihan-ZHAO",
-  "updatedAt": "2026-12-02T05:34:50.564Z",
+  "updatedAt": "2026-12-02T07:02:30.146Z",
   "games": [
     {
       "slug": "dogtown-wavewar",
@@ -12,7 +12,7 @@
       "cover": "dogtown-wavewar/cover.jpg",
       "dimension": "2d",
       "orientation": "landscape",
-      "publishedAt": "2026-12-02T05:34:50.564Z"
+      "publishedAt": "2026-12-02T07:02:30.146Z"
     },
     {
       "slug": "penguin-run",

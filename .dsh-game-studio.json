@@ -1,0 +1,16 @@
+{
+  "tool": "dsh-game-studio",
+  "version": 1,
+  "games": {
+    "penguin-run": {
+      "title": "企鹅冰面大冒险",
+      "source": "1a4cc84996057478",
+      "publishedAt": "2026-12-02T02:27:47.651Z",
+      "buildId": "bbb5a989a8c7",
+      "dimension": "2d",
+      "orientation": "portrait",
+      "cover": "penguin-run/cover.jpg"
+    }
+  },
+  "wall": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "dsh-games-feed",
+  "version": 1,
+  "name": "Yihan-ZHAO 的小游戏",
+  "author": "Yihan-ZHAO",
+  "updatedAt": "2026-12-02T02:27:47.651Z",
+  "games": [
+    {
+      "slug": "penguin-run",
+      "title": "企鹅冰面大冒险",
+      "url": "penguin-run/",
+      "cover": "penguin-run/cover.jpg",
+      "dimension": "2d",
+      "orientation": "portrait",
+      "publishedAt": "2026-12-02T02:27:47.651Z"
+    }
+  ],
+  "wall": null
+}

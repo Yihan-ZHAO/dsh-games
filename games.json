@@ -3,8 +3,17 @@
   "version": 1,
   "name": "Yihan-ZHAO 的小游戏",
   "author": "Yihan-ZHAO",
-  "updatedAt": "2026-12-02T02:55:38.332Z",
+  "updatedAt": "2026-12-02T05:13:00.836Z",
   "games": [
+    {
+      "slug": "dogtown-wavewar",
+      "title": "狗镇波频战争",
+      "url": "dogtown-wavewar/",
+      "cover": "dogtown-wavewar/cover.jpg",
+      "dimension": "2d",
+      "orientation": "landscape",
+      "publishedAt": "2026-12-02T05:13:00.836Z"
+    },
     {
       "slug": "penguin-run",
       "title": "企鹅冰面大冒险",

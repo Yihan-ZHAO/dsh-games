@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>狗镇波频战争</title>
+<style>html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}</style></head><body><canvas id="game" tabindex="0"></canvas>
+<script>window.addEventListener("keydown",function(e){if(e.key==="Escape")try{parent.postMessage({type:"dsh-wall-escape"},"*")}catch(_){}});window.GAME={"title":"狗镇波频战争","rules":{"hearts":3,"heroSpeed":300,"heroSize":60,"npcSize":52,"npcSpeed":62,"shotCooldown":0.23,"beamSpeed":680,"beamRange":560,"bossHp":5,"minionSpeed":104,"minionSize":42,"minionHp":2,"startLevel":1,"npcScale":1},"slots":{"hero":{"tile":false,"custom":false},"enemy":{"tile":false,"custom":false},"background":{"tile":false,"custom":false}},"assets":{"hero":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBMaXR0bGUgcm91bmQgYWR2ZW50dXJlciwgZmFjaW5nIHRoZSB2aWV3ZXIuIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjIyOCIgcng9IjU4IiByeT0iMTYiIGZpbGw9IiMxZjRkMmUiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJhY2twYWNrIC0tPgogIDxyZWN0IHg9IjU2IiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjEyIiBmaWxsPSIjZThhMTNjIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik01NiAxMzJoNDAiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPCEtLSBMZWdzIC0tPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjMmY2YjRmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEzNCIgeT0iMTY4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJmNmI0ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvb3RzIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIxOTgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMiIgcng9IjEwIiBmaWxsPSIjN2E0YTJiIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMTk4IiB3aWR0aD0iNDIiIGhlaWdodD0iMjIiIHJ4PSIxMCIgZmlsbD0iIzdhNGEyYiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc2IDk2YzAtMjYgMjAtNDYgNDYtNDZoMTJjMjYgMCA0NiAyMCA0NiA0NnY2MmMwIDIyLTE2IDQwLTM4IDQyaC0yOGMtMjItMi0zOC0yMC0zOC00MnoiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBCZWx0IC0tPgogIDxyZWN0IHg9Ijc2IiB5PSIxNTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTQiIGZpbGw9IiMyYjFiMTIiLz4KICA8cmVjdCB4PSIxMTgiIHk9IjE0OCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2YyYzE0ZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIFNjYXJmIGtub3QgLS0+CiAgPHBhdGggZD0iTTk2IDk4YzggOCAyMCAxMiAzMiAxMnMyNC00IDMyLTEybC0xMCAxOGMtNiA2LTE2IDgtMjIgOHMtMTYtMi0yMi04eiIgZmlsbD0iIzNmOGY1YSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEFybXMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9IjEwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iMTUiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMDgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1NCIgcng9IjE1IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iMTcwIiByPSIxNCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIGN4PSIxOTciIGN5PSIxNzAiIHI9IjE0IiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gSGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSI4MiIgcj0iNDIiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBFeWVzIC0tPgogIDxlbGxpcHNlIGN4PSIxMTIiIGN5PSI3OCIgcng9IjYiIHJ5PSI4IiBmaWxsPSIjMmIxYjEyIi8+CiAgPGVsbGlwc2UgY3g9IjE0NiIgY3k9Ijc4IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NSIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iNzUiIHI9IjIuNCIgZmlsbD0iI2ZmZmZmZiIvPgogIDwhLS0gQ2hlZWtzIC0tPgogIDxjaXJjbGUgY3g9Ijk4IiBjeT0iOTIiIHI9IjciIGZpbGw9IiNmMDhhNmUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1OCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjZjA4YTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIE1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0xMTggOTZjNCA1IDE2IDUgMjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGF0IC0tPgogIDxwYXRoIGQ9Ik04NCA2NmMwLTIwIDE2LTM2IDM2LTM2aDE2YzIwIDAgMzYgMTYgMzYgMzZ2MTRIODR6IiBmaWxsPSIjM2Y4ZjVhIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9Ijc4IiB5PSI3MiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMyZjZiNGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+Cjwvc3ZnPgo=","enemy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHcnVtcHkgc3Bpa3kgYmxvYi4gRmxhdCBjYXJ0b29uLCBkYXJrIG91dGxpbmUuIC0tPgogIDxlbGxpcHNlIGN4PSIxMjgiIGN5PSIyMzAiIHJ4PSI2MiIgcnk9IjE0IiBmaWxsPSIjMWY0ZDJlIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPCEtLSBTcGlrZXMgLS0+CiAgPHBhdGggZD0iTTEyOCAyNmwxNCAzNC0zOCA4eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNzQgNTJsMzAgMjAtMzAgMjR6IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xODIgNTJsLTMwIDIwIDMwIDI0eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTk2IDExNmwtMzAgNiAxMiAzMHoiIGZpbGw9IiM1YTRhOGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTYwIDExNmwzMCA2LTEyIDMweiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc4IDgyYzAtMzggMjQtNTggNTAtNThzNTAgMjAgNTAgNThjMCA2MC0yMiA4OC01MCA4OHMtNTAtMjgtNTAtODh6IiBmaWxsPSIjOGE3NGQ2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gQmVsbHkgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjE1MCIgcng9IjI4IiByeT0iMjIiIGZpbGw9IiNjM2I0ZjAiIG9wYWNpdHk9IjAuODUiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPHBhdGggZD0iTTk2IDEwNGM4LTEwIDE2LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTM4IDEwNGM2LTEwIDE0LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMDciIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8IS0tIEFuZ3J5IGJyb3dzIC0tPgogIDxwYXRoIGQ9Ik05NCA5MGwyMCA2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MiA5MGwtMjAgNiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTW91dGggLS0+CiAgPHBhdGggZD0iTTExMiAxMzZjMTItMTAgMjItMTAgMzIgMCIgZmlsbD0iIzJiMWIxMiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVGVldGggLS0+CiAgPHBhdGggZD0iTTExOCAxMzZsNSA5IDUtOSA1IDkgNS05IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBGZWV0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSIxNTYiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgo8L3N2Zz4K","background":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PCEtLSBQbGFjZWhvbGRlciBmb3IgIuWcuuaZr+iDjOaZryI7IGRyYXcgb3ZlciB0aGlzIGZpbGUgb3IgZ2VuZXJhdGUgYXJ0IGZvciB0aGUgc2xvdC4gLS0+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9ImhzbCgyOTUgMzAlIDc4JSkiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE4NCIgZmlsbD0iaHNsKDI5NSA0NSUgMjIlKSI+5Zy6PC90ZXh0Pjwvc3ZnPgo="}};</script>
+<script>/* 狗镇波频战争 — GAY波 / LA波 / 静默波 三档校准射击
+ * 像素风。Vanilla JS，单个 classic script。
+ *
+ * 规则核心（可读、可学、可翻回来）：
+ *   每个人只有「一个偏移状态」：无 / gay / la
+ *   男性： 无=直男   gay=GAY    la=娘炮
+ *   女性： 无=直女   la=拉      gay=T
+ *   同一束波再打一次 → 翻回「无」。打错波 → 换成另一种偏移（浪费一枪）。
+ *   所以：看标签，选对波，打回去。
+ */
+(function () {
+  'use strict';
+
+  /* ============================================================
+   * 1. 配置
+   * ============================================================ */
+  var GAME = (typeof window !== 'undefined' && window.GAME) || {};
+
+  var DEFAULTS = {
+    hearts: 3,
+    heroSpeed: 300,
+    heroSize: 58,
+    npcSize: 50,
+    npcSpeed: 56,
+    shotCooldown: 0.24,
+    beamSpeed: 700,
+    beamRange: 620,
+    bossHp: 6,
+    minionSpeed: 96,
+    minionSize: 40,
+    minionHp: 2
+  };
+
+  function num(v, f) { var n = Number(v); return isFinite(n) ? n : f; }
+  function resolveRules(rules, def) {
+    var out = {}, k;
+    for (k in def) out[k] = def[k];
+    for (k in rules) if (k in def) out[k] = num(rules[k], def[k]);
+    return out;
+  }
+  var R = resolveRules(GAME.rules || {}, DEFAULTS);
+
+  var canvas = document.getElementById('game');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'game';
+    canvas.tabIndex = 0;
+    canvas.style.cssText = 'display:block;width:100vw;height:100vh;touch-action:none;' +
+      '-webkit-tap-highlight-color:transparent;outline:none;background:#070a10';
+    (document.body || document.documentElement).appendChild(canvas);
+  }
+  var ctx = canvas.getContext('2d');
+
+  var ASSETS = GAME.assets || {};
+  var SLOTS = GAME.slots || {};
+  var TITLE = GAME.title || '狗镇波频战争';
+
+  var TAU = Math.PI * 2;
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function dist(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return Math.sqrt(dx * dx + dy * dy); }
+
+  /* ============================================================
+   * 2. 波频
+   * ============================================================ */
+  var MODES = [
+    { id: 'gay',  label: 'GAY波', color: '#b06bff', key: '1', axis: '男轴',
+      hint: '清 GAY / T' },
+    { id: 'la',   label: 'LA波',  color: '#2fe0a8', key: '2', axis: '女轴',
+      hint: '清 拉 / 娘炮' },
+    { id: 'mute', label: '静默波', color: '#ffd54a', key: '3', axis: '双轴',
+      hint: '只击退 · 拆傀儡' }
+  ];
+
+  var STATE_LABEL = {
+    m: { null: '直男', gay: 'GAY', la: '娘炮' },
+    f: { null: '直女', la: '拉',   gay: 'T' }
+  };
+  var STATE_COLOR = {
+    m: { null: '#dfe8f0', gay: '#c79bff', la: '#8fd8ff' },
+    f: { null: '#dfe8f0', la: '#7ff0c8', gay: '#ffb0d8' }
+  };
+  function stateKey(n) { return n.dev === null || n.dev === undefined ? 'null' : n.dev; }
+  function labelOf(n) { return STATE_LABEL[n.sex][stateKey(n)] || '?'; }
+  function colorOf(n) { return STATE_COLOR[n.sex][stateKey(n)] || '#fff'; }
+  function isClean(n) { return n.clean; }
+
+  /* ============================================================
+   * 3. 关卡
+   * ============================================================ */
+  var LEVELS = (GAME.levels && GAME.levels.length) ? GAME.levels : [{
+    name: '南城花园', sub: '花园', npcCount: 6, timeLimit: 130, boss: 'none',
+    palette: { bg1: '#4e8a4a', bg2: '#468141', path: '#bfa46e', cover: '#2f6b38',
+      coverEdge: '#1b4423', accent: '#ffe28a', glow: '#b8ff8a' },
+    music: { root: 261.63, tempo: 96, wave: 'triangle', scale: [0, 2, 4, 7, 9],
+      melody: [0, 2, 4, 2, 4, 7, 4, 2, 0, -1, 2, 4, 2, 0, -1, -1], bass: [0, 0, 4, 4] },
+    coverKinds: ['hedge', 'hedge', 'bed', 'tree'], coverCount: 12,
+    stories: ['狗镇 · 南城花园。']
+  }];
+
+  var world = { w: 1280, h: 720 };
+  var dpr = 1, fitScale = 1, ox = 0, oy = 0;
+
+  /* ============================================================
+   * 4. 状态
+   * ============================================================ */
+  var phase = 'title';
+  var levelIndex = 0;
+  var storyIndex = 0;
+
+  var timeLeft = 0, elapsed = 0;
+  var hearts = R.hearts;
+  var invuln = 0, shake = 0, cooldown = 0;
+  var score = 0, totalScore = 0;
+  var lastFrame = 0, fps = 0, fpsAcc = 0, fpsN = 0;
+  var paused = false, muted = false;
+  var restartGuard = 0, clearTimer = 0;
+  var autoFire = false;
+
+  var hero = { x: 0, y: 0, dir: 1, walk: 0 };
+  var npcs = [], shots = [], minions = [], bosses = [], covers = [];
+  var particles = [], floaters = [], rings = [];
+  var bossWave = null;
+  var modeIndex = 0;
+
+  var keys = Object.create(null);
+  var joystick = null;
+  var buttons = [];
+  var buttonPointers = Object.create(null);
+  var buttonFlash = Object.create(null);
+
+  var ORIENT_MODES = ['auto', 'portrait', 'landscape'];
+  var orientationMode = loadOrientation();
+
+  /* ============================================================
+   * 5. 像素绘制基元
+   * ============================================================ */
+  function px(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+  function pxText(text, x, y, size, color, align) {
+    ctx.font = 'bold ' + Math.round(size) + 'px "Courier New", ui-monospace, monospace';
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(0,0,0,0.72)';
+    ctx.fillText(text, x + Math.max(1, size * 0.07), y + Math.max(1, size * 0.07));
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+  }
+
+  /* 像素小人。g = 目标 context（画布或离屏），统一在一处画，
+   * 游戏内与侧栏特写都调用它。 */
+  function drawPerson(g, x, y, size, o) {
+    o = o || {};
+    var u = size / 16;
+    var s = Math.max(1, u);
+    var x0 = Math.round(x - size / 2);
+    var y0 = Math.round(y - size / 2);
+    var skin = o.skin || '#f0c9a0';
+    var shirt = o.shirt || '#3d6ea8';
+    var hair = o.hair || '#2b1b12';
+    var pants = o.pants || '#24334d';
+    var accent = o.accent || '#ffffff';
+
+    function P(a, b, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x0 + a * s), Math.round(y0 + b * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s))); }
+
+    // 腿
+    P(5.0, 11.7, 2.3, 3.2, pants);
+    P(8.7, 11.7, 2.3, 3.2, pants);
+    // 身体
+    P(4.5, 6.2, 7.0, 5.6, shirt);
+    // 手臂
+    P(3.0, 6.7, 1.7, 4.0, shirt);
+    P(11.3, 6.7, 1.7, 4.0, shirt);
+    P(3.4, 10.3, 1.3, 1.5, skin);
+    P(11.3, 10.3, 1.3, 1.5, skin);
+    // 头
+    P(5.4, 1.6, 5.2, 4.5, skin);
+    // 头发
+    P(5.4, 0.9, 5.2, 1.7, hair);
+    // 眼
+    P(7.0, 3.2, 1.1, 1.2, '#1b1b24');
+    P(9.3, 3.2, 1.1, 1.2, '#1b1b24');
+    // 嘴
+    P(8.0, 4.5, 2.2, 0.7, '#8f4f49');
+
+    if (o.sex === 'f') P(4.0, 10.7, 8.0, 2.3, o.skirt || shirt);
+
+    if (o.weapon) {
+      P(12.3, 5.3, 1.3, 5.0, '#5a6b7d');
+      P(12.0, 4.5, 2.0, 1.2, accent);
+    }
+    if (o.mark) {
+      P(6.2, -1.3, 1.4, 1.4, o.mark);
+      P(9.0, -1.3, 1.4, 1.4, o.mark);
+    }
+  }
+  function drawPersonOnMain(x, y, size, o) { drawPerson(ctx, x, y, size, o); }
+
+  /* ============================================================
+   * 6. 音频
+   * ============================================================ */
+  var audio = null;
+  function ensureAudio() {
+    if (audio) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audio = new AC();
+      if (audio.state === 'suspended') { var p = audio.resume(); if (p && p.catch) p.catch(function () {}); }
+    } catch (e) { audio = null; }
+  }
+  function tone(freq, dur, type, vol, slide, delay) {
+    if (!audio || muted) return;
+    try {
+      var t0 = audio.currentTime + (delay || 0);
+      var osc = audio.createOscillator(), g = audio.createGain();
+      osc.type = type || 'square';
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(30, slide), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g); g.connect(audio.destination);
+      osc.start(t0); osc.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  var sfx = {
+    fire:    function () { tone(760, 0.05, 'square', 0.03, 1200); },
+    good:    function () { tone(660, 0.09, 'triangle', 0.05, 990); },
+    bad:     function () { tone(220, 0.13, 'sawtooth', 0.045, 140); },
+    hurt:    function () { tone(160, 0.26, 'sawtooth', 0.08, 60); },
+    switchTo: function () { tone(520, 0.05, 'sine', 0.04, 700); },
+    muteW:   function () { tone(300, 0.10, 'sine', 0.05, 180); },
+    boss:    function () { tone(110, 0.3, 'sawtooth', 0.08, 50); },
+    clear:   function () { [523, 659, 784].forEach(function (f, i) { tone(f, 0.15, 'triangle', 0.05, null, i * 0.09); }); },
+    win:     function () { [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.2, 'square', 0.05, null, i * 0.1); }); },
+    lose:    function () { tone(300, 0.4, 'sawtooth', 0.08, 80); }
+  };
+
+  // BGM：每关一段循环旋律
+  var bgm = { timer: null, step: 0, def: null };
+  function startBgm(def) {
+    stopBgm();
+    bgm.def = def; bgm.step = 0;
+    if (!def) return;
+    var beat = 60 / (def.tempo || 100) / 2;
+    bgm.timer = setInterval(function () {
+      if (muted || !audio || phase !== 'playing' || paused) return;
+      var d = bgm.def, step = bgm.step++;
+      var n = d.melody[step % d.melody.length];
+      if (n >= 0) {
+        var freq = (d.root || 261.63) * Math.pow(2, d.scale[n % d.scale.length] / 12);
+        tone(freq, beat * 0.72, d.wave || 'triangle', 0.016);
+      }
+      if (step % 4 === 0) {
+        var bn = d.bass[Math.floor(step / 4) % d.bass.length];
+        var bf = (d.root || 261.63) / 2 * Math.pow(2, d.scale[bn % d.scale.length] / 12);
+        tone(bf, beat * 1.5, 'sine', 0.022);
+      }
+    }, Math.max(60, beat * 1000));
+  }
+  function stopBgm() { if (bgm.timer) { clearInterval(bgm.timer); bgm.timer = null; } }
+
+  /* ============================================================
+   * 7. 关卡构建
+   * ============================================================ */
+  function curLevel() { return LEVELS[levelIndex] || LEVELS[0]; }
+  function makeRng(seed) {
+    var s = (seed >>> 0) || 1;
+    return function () { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+  }
+
+  function buildLevel(idx) {
+    levelIndex = idx;
+    var lv = curLevel();
+    var rng = makeRng(1337 + idx * 91);
+
+    npcs.length = 0; shots.length = 0; minions.length = 0; bosses.length = 0;
+    covers.length = 0; particles.length = 0; floaters.length = 0; rings.length = 0;
+    bossWave = null;
+
+    hero.x = world.w * 0.5;
+    hero.y = world.h - 90;
+    hero.dir = 1;
+
+    // 掩体
+    var kinds = lv.coverKinds || ['box'];
+    var n = Math.max(0, lv.coverCount | 0);
+    for (var i = 0; i < n; i++) {
+      var kind = kinds[i % kinds.length];
+      var wpx, hpx;
+      if (kind === 'table') wpx = 150 + rng() * 60, hpx = 68 + rng() * 26;
+      else if (kind === 'hedge') wpx = 170 + rng() * 90, hpx = 70 + rng() * 40;
+      else if (kind === 'tree') wpx = 116 + rng() * 50, hpx = 116 + rng() * 40;
+      else if (kind === 'rock') wpx = 130 + rng() * 80, hpx = 96 + rng() * 50;
+      else if (kind === 'console' || kind === 'rack') wpx = 104 + rng() * 40, hpx = 126 + rng() * 50;
+      else wpx = 92 + rng() * 56, hpx = 82 + rng() * 40;
+
+      // 网格化摆放，避免重叠
+      var cols = 4, rows = 3;
+      var cellW = world.w / cols, cellH = (world.h * 0.62) / rows;
+      var cx2 = (i % cols) * cellW + cellW * (0.28 + rng() * 0.44);
+      var cy2 = 80 + Math.floor(i / cols) * cellH + cellH * (0.25 + rng() * 0.5);
+
+      covers.push({ x: cx2, y: cy2, w: wpx, h: hpx, kind: kind });
+    }
+
+    // 出生点清场
+    for (i = covers.length - 1; i >= 0; i--) {
+      var c = covers[i];
+      if (Math.abs(c.x - hero.x) < c.w / 2 + 130 && Math.abs(c.y - hero.y) < c.h / 2 + 130) {
+        covers.splice(i, 1);
+      }
+    }
+
+    var npcCount = Math.max(1, lv.npcCount | 0);
+    for (i = 0; i < npcCount; i++) spawnNpc(i, npcCount);
+
+    var bk = lv.boss || 'none';
+    if (bk === 'pizhou' || bk === 'both') bosses.push(makeBoss('pizhou'));
+    if (bk === 'n' || bk === 'both') bosses.push(makeBoss('n'));
+    for (i = 0; i < bosses.length; i++) bosses[i].x = world.w * (bosses.length === 1 ? 0.5 : (0.32 + 0.36 * i));
+
+    timeLeft = lv.timeLimit || 120;
+    elapsed = 0; score = 0; cooldown = 0; invuln = 0; shake = 0; autoFire = false;
+  }
+
+  function spawnNpc(i, total) {
+    var x, y, tries = 0;
+    do {
+      x = rand(80, world.w - 80);
+      y = rand(90, world.h * 0.60);
+      tries++;
+    } while (tries < 80 && (dist(x, y, hero.x, hero.y) < 240 || isBlocked(x, y, 44)));
+
+    var isF = Math.random() < 0.5;
+    var r = Math.random();
+    // 初始：大部分已经被污染过（剧情：狗镇已经中招）
+    var dev = null;
+    if (r < 0.30) dev = null;
+    else if (r < 0.55) dev = isF ? 'la' : 'gay';
+    else dev = isF ? 'gay' : 'la';
+
+    npcs.push({
+      x: x, y: y, sex: isF ? 'f' : 'm', dev: dev,
+      clean: dev === null,
+      size: R.npcSize,
+      flash: 0, wander: rand(0, TAU),
+      speed: R.npcSpeed * (0.75 + Math.random() * 0.6),
+      shirt: ['#c85c4a', '#4a7ec8', '#b8a04a', '#6ec84a', '#a84ac8', '#4ac8b8'][Math.floor(rand(0, 6))],
+      skirt: ['#c85c4a', '#4a7ec8', '#b8a04a'][Math.floor(rand(0, 3))]
+    });
+  }
+
+  function isBlocked(x, y, r) {
+    for (var i = 0; i < covers.length; i++) {
+      var c = covers[i];
+      if (x + r > c.x - c.w / 2 && x - r < c.x + c.w / 2 &&
+          y + r > c.y - c.h / 2 && y - r < c.y + c.h / 2) return true;
+    }
+    return false;
+  }
+
+  function makeBoss(kind) {
+    var hp = (R.bossHp | 0) + (kind === 'pizhou' ? 3 : 2);
+    return {
+      kind: kind,
+      name: kind === 'pizhou' ? '貔貔周博士' : 'N博士',
+      x: world.w / 2, y: 140,
+      hp: hp, maxHp: hp,
+      size: 96, flash: 0, wob: rand(0, TAU),
+      summonCd: 5.0, fireCd: 2.6, alive: true
+    };
+  }
+
+  /* ============================================================
+   * 8. 波命中的状态机
+   * ============================================================ */
+  function applyWave(n, modeId) {
+    if (modeId === 'mute') {
+      n.flash = 0.22;
+      return { kind: 'mute', text: '静默', color: '#ffd54a' };
+    }
+    var same = (n.dev === modeId);
+
+    if (same) {
+      // 同一束波再打一次 → 翻回「无」
+      n.dev = null; n.clean = true;
+      n.flash = 0.3;
+      return { kind: 'clean', text: '校准 ✓', color: '#a8ffd0' };
+    }
+    // 从「无」被污染，或从另一种偏移被换种
+    var wasClean = (n.dev === null);
+    n.dev = modeId; n.clean = false;
+    n.flash = 0.3;
+    return {
+      kind: wasClean ? 'pollute' : 'swap',
+      text: wasClean ? '打歪了' : '换错了',
+      color: '#ff7a95'
+    };
+  }
+
+  /* ============================================================
+   * 9. 输入
+   * ============================================================ */
+  var MOVE_KEYS = ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'];
+
+  function setMode(i) {
+    if (i === modeIndex) return;
+    modeIndex = (i + MODES.length) % MODES.length;
+    sfx.switchTo();
+  }
+  function cycleMode(d) { setMode(modeIndex + d); }
+
+  document.addEventListener('keydown', function (e) {
+    ensureAudio();
+    var k = (e.key || '').toLowerCase();
+    if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'tab'].indexOf(k) >= 0) e.preventDefault();
+
+    if (k === 'm') { muted = !muted; return; }
+    if (k === 't') { cycleOrientation(); return; }
+    if (k === '1') { setMode(0); return; }
+    if (k === '2') { setMode(1); return; }
+    if (k === '3') { setMode(2); return; }
+    if (k === 'q') { cycleMode(-1); return; }
+    if (k === 'e') { cycleMode(1); return; }
+    if ((k === 'p' || k === 'escape') && phase === 'playing') { paused = !paused; return; }
+
+    if (phase === 'title') { startRun(); return; }
+    if (phase === 'story') { advanceStory(); return; }
+    if (phase === 'levelclear') { if (clearTimer <= 0) nextLevel(); return; }
+    if (phase === 'won' || phase === 'lost') { if (restartGuard <= 0) startRun(); return; }
+
+    if (MOVE_KEYS.indexOf(k) >= 0) keys[k] = true;
+  });
+  document.addEventListener('keyup', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if (MOVE_KEYS.indexOf(k) >= 0) keys[k] = false;
+  });
+
+  function startRun() {
+    totalScore = 0;
+    hearts = R.hearts;
+    modeIndex = 0;
+    levelIndex = 0;
+    storyIndex = 0;
+    paused = false;
+    ensureAudio();
+    buildLevel(0);
+    phase = 'story';
+    storyIndex = 0;
+  }
+
+  function advanceStory() {
+    var lv = curLevel();
+    var stories = lv.stories || [];
+    storyIndex++;
+    if (storyIndex >= stories.length) {
+      phase = 'playing';
+      startBgm(lv.music);
+    }
+  }
+
+  function nextLevel() {
+    levelIndex++;
+    if (levelIndex >= LEVELS.length) { endRun(true); return; }
+    buildLevel(levelIndex);
+    storyIndex = 0;
+    phase = 'story';
+    stopBgm();
+  }
+
+  function endRun(won) {
+    stopBgm();
+    phase = won ? 'won' : 'lost';
+    restartGuard = 0.7;
+    paused = false;
+    joystick = null;
+    autoFire = false;
+    if (won) sfx.win(); else sfx.lose();
+  }
+
+  /* ============================================================
+   * 10. 射击
+   * ============================================================ */
+  function fireAt(tx, ty) {
+    if (cooldown > 0 || phase !== 'playing') return;
+    cooldown = R.shotCooldown;
+    var m = MODES[modeIndex];
+    var ang = Math.atan2(ty - hero.y, tx - hero.x);
+    hero.dir = Math.cos(ang) >= 0 ? 1 : -1;
+    var sp = R.beamSpeed;
+    shots.push({
+      x: hero.x + Math.cos(ang) * 26,
+      y: hero.y - 4 + Math.sin(ang) * 18,
+      vx: Math.cos(ang) * sp,
+      vy: Math.sin(ang) * sp,
+      mode: m.id, color: m.color,
+      age: 0, life: R.beamRange / sp,
+      r: 14, hit: Object.create(null)
+    });
+    sfx.fire();
+  }
+
+  function fireNearest() {
+    var best = null, bd = 1e9, i;
+    for (i = 0; i < npcs.length; i++) {
+      var d = dist(npcs[i].x, npcs[i].y, hero.x, hero.y);
+      if (d < bd) { bd = d; best = npcs[i]; }
+    }
+    for (i = 0; i < minions.length; i++) {
+      var dm = dist(minions[i].x, minions[i].y, hero.x, hero.y) * 0.9;
+      if (dm < bd) { bd = dm; best = minions[i]; }
+    }
+    for (i = 0; i < bosses.length; i++) {
+      if (!bosses[i].alive) continue;
+      var db = dist(bosses[i].x, bosses[i].y, hero.x, hero.y) * 0.85;
+      if (db < bd) { bd = db; best = bosses[i]; }
+    }
+    if (best) fireAt(best.x, best.y);
+    else fireAt(hero.x + hero.dir * 200, hero.y);
+  }
+
+  /* ============================================================
+   * 11. 更新
+   * ============================================================ */
+  function update(dt) {
+    if (restartGuard > 0) restartGuard -= dt;
+    updateFx(dt);
+    if (phase !== 'playing') return;
+
+    timeLeft -= dt; elapsed += dt;
+    if (timeLeft <= 0) { timeLeft = 0; endRun(false); return; }
+    if (cooldown > 0) cooldown -= dt;
+    if (invuln > 0) invuln -= dt;
+    if (shake > 0) shake -= dt;
+
+    // ---- 移动
+    var mx = 0, my = 0;
+    if (keys['a'] || keys['arrowleft']) mx -= 1;
+    if (keys['d'] || keys['arrowright']) mx += 1;
+    if (keys['w'] || keys['arrowup']) my -= 1;
+    if (keys['s'] || keys['arrowdown']) my += 1;
+    if (joystick) {
+      var jd = Math.sqrt(joystick.dx * joystick.dx + joystick.dy * joystick.dy);
+      if (jd > 10) {
+        var jp = clamp((jd - 10) / 60, 0, 1);
+        mx += (joystick.dx / jd) * jp;
+        my += (joystick.dy / jd) * jp;
+      }
+    }
+    var ml = Math.sqrt(mx * mx + my * my);
+    if (ml > 1) { mx /= ml; my /= ml; }
+    if (mx !== 0) hero.dir = mx > 0 ? 1 : -1;
+    if (ml > 0.05) hero.walk += dt * 9;
+
+    var nx = hero.x + mx * R.heroSpeed * dt;
+    var ny = hero.y + my * R.heroSpeed * dt;
+    if (!isBlocked(nx, hero.y, R.heroSize * 0.32)) hero.x = nx;
+    if (!isBlocked(hero.x, ny, R.heroSize * 0.32)) hero.y = ny;
+    hero.x = clamp(hero.x, R.heroSize * 0.5, world.w - R.heroSize * 0.5);
+    hero.y = clamp(hero.y, R.heroSize * 0.5, world.h - R.heroSize * 0.5);
+
+    // ---- 开火
+    if (keys[' '] || keys['enter'] || keys['z'] || keys['j'] || keys['f'] || autoFire) {
+      fireNearest();
+    }
+
+    // ---- 波束
+    for (var i = shots.length - 1; i >= 0; i--) {
+      var s = shots[i];
+      s.age += dt;
+      s.x += s.vx * dt; s.y += s.vy * dt;
+      var gone = s.age >= s.life || s.x < -50 || s.x > world.w + 50 || s.y < -50 || s.y > world.h + 50;
+      if (isBlocked(s.x, s.y, s.r * 0.4)) gone = true;
+
+      if (!gone) {
+        // NPC
+        for (var j = 0; j < npcs.length; j++) {
+          var n = npcs[j];
+          if (s.hit[j]) continue;
+          if (dist(s.x, s.y, n.x, n.y) < n.size * 0.52 + s.r) {
+            s.hit[j] = true;
+            var res = applyWave(n, s.mode);
+            onWaveHit(n, res, s.x, s.y);
+            if (s.mode !== 'mute') { gone = true; break; }
+          }
+        }
+        // 傀儡（只有静默波能拆）
+        if (!gone) {
+          for (var mi = minions.length - 1; mi >= 0; mi--) {
+            var mn = minions[mi];
+            if (dist(s.x, s.y, mn.x, mn.y) < mn.size * 0.55 + s.r) {
+              if (s.mode === 'mute') {
+                mn.hp--;
+                addParticles(mn.x, mn.y, '#ffd54a', 8);
+                if (mn.hp <= 0) {
+                  minions.splice(mi, 1);
+                  score += 20;
+                  addFloater(mn.x, mn.y - 24, '+20', '#ffd54a');
+                  addParticles(mn.x, mn.y, '#ffd54a', 14);
+                }
+              } else {
+                addFloater(mn.x, mn.y - 30, '需静默波', '#ff9a9a');
+                gone = true;
+              }
+              break;
+            }
+          }
+        }
+        // Boss
+        if (!gone) {
+          for (var bi = 0; bi < bosses.length; bi++) {
+            var b = bosses[bi];
+            if (!b.alive) continue;
+            if (dist(s.x, s.y, b.x, b.y) < b.size * 0.52 + s.r) {
+              hitBoss(b, s.mode);
+              gone = true; break;
+            }
+          }
+        }
+      }
+      if (gone) shots.splice(i, 1);
+    }
+
+    updateNpcs(dt);
+    updateMinions(dt);
+    updateBosses(dt);
+    updateBossWave(dt);
+    checkLevelState();
+  }
+
+  function onWaveHit(n, res, sx, sy) {
+    addParticles(n.x, n.y, res.color, 10);
+    addFloater(n.x, n.y - n.size * 0.62, res.text, res.color);
+    if (res.kind === 'clean') {
+      score += 30;
+      sfx.good();
+      rings.push({ x: n.x, y: n.y, r: n.size * 0.4, max: n.size * 1.9, age: 0, life: 0.45, color: res.color });
+    } else if (res.kind === 'pollute' || res.kind === 'swap') {
+      score = Math.max(0, score - 5);
+      sfx.bad();
+      shake = Math.max(shake, 0.1);
+      rings.push({ x: n.x, y: n.y, r: n.size * 0.4, max: n.size * 1.3, age: 0, life: 0.3, color: '#ff7a95' });
+    }
+  }
+
+  function updateNpcs(dt) {
+    for (var i = 0; i < npcs.length; i++) {
+      var n = npcs[i];
+      if (n.flash > 0) n.flash -= dt;
+      n.wander += dt * (0.6 + (i % 5) * 0.12);
+
+      var vx = Math.cos(n.wander) * n.speed;
+      var vy = Math.sin(n.wander * 0.8) * n.speed * 0.55;
+
+      // 被污染的人会躲玩家
+      if (n.dev !== null) {
+        var dh = dist(n.x, n.y, hero.x, hero.y);
+        if (dh < 210) {
+          var a = Math.atan2(n.y - hero.y, n.x - hero.x);
+          vx += Math.cos(a) * n.speed * 1.4;
+          vy += Math.sin(a) * n.speed * 1.4;
+        }
+      }
+
+      var tx = n.x + vx * dt, ty = n.y + vy * dt;
+      if (!isBlocked(tx, n.y, n.size * 0.28)) n.x = tx; else n.wander += 1.9;
+      if (!isBlocked(n.x, ty, n.size * 0.28)) n.y = ty; else n.wander += 1.9;
+      if (n.x < 56) { n.x = 56; n.wander += Math.PI; }
+      if (n.x > world.w - 56) { n.x = world.w - 56; n.wander += Math.PI; }
+      if (n.y < 70) { n.y = 70; n.wander += Math.PI; }
+      if (n.y > world.h * 0.74) { n.y = world.h * 0.74; n.wander += Math.PI; }
+    }
+  }
+
+  function updateMinions(dt) {
+    for (var i = minions.length - 1; i >= 0; i--) {
+      var m = minions[i];
+      var d = dist(m.x, m.y, hero.x, hero.y);
+      if (d > 4) {
+        m.x += (hero.x - m.x) / d * R.minionSpeed * dt;
+        m.y += (hero.y - m.y) / d * R.minionSpeed * dt;
+        m.wob += dt * 6;
+      }
+      if (dist(m.x, m.y, hero.x, hero.y) < R.minionSize * 0.45 + R.heroSize * 0.38) {
+        hitHero();
+        minions.splice(i, 1);
+      }
+    }
+  }
+
+  function updateBosses(dt) {
+    for (var i = 0; i < bosses.length; i++) {
+      var b = bosses[i];
+      if (!b.alive) continue;
+      if (b.flash > 0) b.flash -= dt;
+      b.wob += dt;
+
+      b.x = clamp(b.x + Math.cos(b.wob * 0.55) * 46 * dt, 110, world.w - 110);
+      b.y = clamp(150 + Math.sin(b.wob * 0.45) * 46, 90, world.h * 0.36);
+
+      b.summonCd -= dt;
+      if (b.summonCd <= 0 && minions.length < 12) {
+        b.summonCd = 6 + Math.random() * 3;
+        var cnt = 2 + Math.floor(Math.random() * 2);
+        for (var k = 0; k < cnt; k++) {
+          minions.push({
+            x: clamp(b.x + rand(-90, 90), 50, world.w - 50),
+            y: clamp(b.y + rand(40, 110), 60, world.h - 60),
+            size: R.minionSize, hp: R.minionHp, wob: rand(0, TAU)
+          });
+        }
+        addFloater(b.x, b.y - 66, '召集', '#ffd0ff');
+      }
+
+      b.fireCd -= dt;
+      if (b.fireCd <= 0) {
+        b.fireCd = b.kind === 'pizhou' ? 3.4 : 3.9;
+        // 貔貔周随机发 gay / la；N 博士发 la
+        var type = b.kind === 'pizhou' ? (Math.random() < 0.5 ? 'gay' : 'la') : 'la';
+        bossWave = {
+          y: b.y, speed: 300, type: type, thickness: 96,
+          age: 0, life: 2.4, boss: b
+        };
+        addParticles(b.x, b.y, type === 'gay' ? '#b06bff' : '#2fe0a8', 18);
+        sfx.boss();
+        addFloater(b.x, b.y - 66, type === 'gay' ? 'GAY 波！' : 'LA 波！',
+          type === 'gay' ? '#d9a4ff' : '#a6ffe6');
+      }
+    }
+  }
+
+  function updateBossWave(dt) {
+    if (!bossWave) return;
+    var w = bossWave;
+    w.age += dt;
+    w.y += w.speed * dt;
+    if (w.age >= w.life || w.y > world.h + w.thickness) { bossWave = null; return; }
+
+    var half = w.thickness / 2;
+    // 扫过的人被污染
+    for (var i = 0; i < npcs.length; i++) {
+      var n = npcs[i];
+      if (Math.abs(n.y - w.y) < half + n.size * 0.35) {
+        if (!n._waveHit || n._waveHit !== w) {
+          n._waveHit = w;
+          if (n.dev !== w.type) {
+            n.dev = w.type; n.clean = false; n.flash = 0.35;
+            addFloater(n.x, n.y - n.size * 0.6, '被污染', '#ff9a9a');
+          }
+        }
+      }
+    }
+    // 扫过玩家扣血
+    if (Math.abs(hero.y - w.y) < half + R.heroSize * 0.35) {
+      if (!w._heroHit) {
+        w._heroHit = true;
+        hitHero();
+        addFloater(hero.x, hero.y - 54, '波束命中', '#ff9d8a');
+      }
+    }
+  }
+
+  function hitBoss(b, modeId) {
+    if (!b.alive) return;
+    // 貔貔周接受 LA 波；N 博士接受 GAY 波
+    var need = b.kind === 'pizhou' ? 'la' : 'gay';
+    if (modeId === need) {
+      b.hp--; b.flash = 0.3;
+      score += 60;
+      addParticles(b.x, b.y, '#fff2a8', 16);
+      addFloater(b.x, b.y - 78, '命中!', '#ffe9a8');
+      sfx.good();
+      shake = Math.max(shake, 0.2);
+      if (b.hp <= 0) {
+        b.alive = false;
+        addParticles(b.x, b.y, '#ffffff', 36);
+        addFloater(b.x, b.y - 78, b.name + ' 校准', '#ffd54a');
+        sfx.clear();
+        score += 300;
+      }
+    } else if (modeId === 'mute') {
+      addFloater(b.x, b.y - 78, '无效', '#c8c8d8');
+      sfx.muteW();
+    } else {
+      addFloater(b.x, b.y - 78, '此波无效', '#ff9a9a');
+      sfx.bad();
+      b.flash = 0.08;
+    }
+  }
+
+  function hitHero() {
+    if (invuln > 0) return;
+    hearts--;
+    invuln = 1.7;
+    shake = 0.42;
+    sfx.hurt();
+    addParticles(hero.x, hero.y, '#ff6b6b', 14);
+    addFloater(hero.x, hero.y - 52, '-1', '#ff6b6b');
+    if (hearts <= 0) { hearts = 0; endRun(false); }
+  }
+
+  function checkLevelState() {
+    if (phase !== 'playing') return;
+    var i, cleanCount = 0, dirty = 0;
+    for (i = 0; i < npcs.length; i++) {
+      if (npcs[i].dev === null) cleanCount++; else dirty++;
+    }
+    var bossesDown = true;
+    for (i = 0; i < bosses.length; i++) if (bosses[i].alive) bossesDown = false;
+
+    if (dirty === 0 && bossesDown && minions.length === 0 && bossWave === null) {
+      totalScore += score + Math.max(0, Math.floor(timeLeft * 4));
+      phase = 'levelclear';
+      clearTimer = 1.1;
+      stopBgm();
+      autoFire = false;
+      sfx.clear();
+    }
+  }
+
+  /* ============================================================
+   * 12. 特效
+   * ============================================================ */
+  function addParticles(x, y, color, n) {
+    for (var i = 0; i < n; i++) {
+      var a = rand(0, TAU), sp = rand(40, 190);
+      particles.push({
+        x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: rand(0.25, 0.65), age: 0, color: color, r: rand(2, 5)
+      });
+    }
+  }
+  function addFloater(x, y, text, color) {
+    floaters.push({ x: x, y: y, text: text, color: color || '#fff', age: 0, life: 0.95 });
+  }
+  function updateFx(dt) {
+    var i, p, f, r;
+    for (i = particles.length - 1; i >= 0; i--) {
+      p = particles[i]; p.age += dt;
+      if (p.age >= p.life) { particles.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vx *= Math.exp(-dt * 3); p.vy *= Math.exp(-dt * 3);
+    }
+    for (i = floaters.length - 1; i >= 0; i--) {
+      f = floaters[i]; f.age += dt; f.y -= 46 * dt;
+      if (f.age >= f.life) floaters.splice(i, 1);
+    }
+    for (i = rings.length - 1; i >= 0; i--) {
+      r = rings[i]; r.age += dt;
+      if (r.age >= r.life) rings.splice(i, 1);
+    }
+    if (clearTimer > 0) clearTimer -= dt;
+  }
+
+  /* ============================================================
+   * 13. 渲染
+   * ============================================================ */
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#070a10';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    var shX = shake > 0 ? rand(-1, 1) * shake * 14 * dpr : 0;
+    var shY = shake > 0 ? rand(-1, 1) * shake * 14 * dpr : 0;
+    ctx.setTransform(dpr * fitScale, 0, 0, dpr * fitScale, dpr * ox + shX, dpr * oy + shY);
+
+    drawWorld();
+    var i;
+    for (i = 0; i < covers.length; i++) drawCover(covers[i]);
+    for (i = 0; i < npcs.length; i++) drawNpc(npcs[i]);
+    for (i = 0; i < minions.length; i++) drawMinion(minions[i]);
+    for (i = 0; i < bosses.length; i++) if (bosses[i].alive) drawBoss(bosses[i]);
+    drawHero();
+    for (i = 0; i < shots.length; i++) drawShot(shots[i]);
+    drawBossWave();
+    drawParticles();
+    drawRings();
+    drawFloaters();
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawHUD();
+    drawModeBar();
+    drawButtons();
+    drawJoystick();
+    drawOverlay();
+  }
+
+  function drawWorld() {
+    var pal = curLevel().palette || {};
+    ctx.fillStyle = pal.bg1 || '#2b3446';
+    ctx.fillRect(0, 0, world.w, world.h);
+    var tile = 64;
+    ctx.fillStyle = pal.bg2 || '#232b3b';
+    for (var y = 0; y < world.h; y += tile) {
+      for (var x = 0; x < world.w; x += tile) {
+        if (((x / tile) + (y / tile)) % 2 === 0) ctx.fillRect(x, y, tile, tile);
+      }
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.028)';
+    for (y = 8; y < world.h; y += 48) {
+      for (x = 8; x < world.w; x += 48) ctx.fillRect(x, y, 4, 4);
+    }
+  }
+
+  function drawCover(c) {
+    var pal = curLevel().palette || {};
+    var x = c.x - c.w / 2, y = c.y - c.h / 2;
+    var col = pal.cover || '#4b4f5c';
+    var edge = pal.coverEdge || '#2f323c';
+
+    px(x + 8, y + c.h - 8, c.w, 14, 'rgba(0,0,0,0.26)');
+    px(x, y, c.w, c.h, col);
+    px(x, y, c.w, 6, edge);
+    px(x, y + c.h - 6, c.w, 6, edge);
+    px(x, y, 6, c.h, edge);
+    px(x + c.w - 6, y, 6, c.h, edge);
+
+    var k = c.kind, i;
+    if (k === 'hedge') {
+      for (i = 0; i < 6; i++) px(x + 12 + i * (c.w - 24) / 5, y + 10, 10, 10, '#8ee07a');
+    } else if (k === 'tree') {
+      px(x + c.w / 2 - 9, y + c.h * 0.55, 18, c.h * 0.45, '#6b4a2f');
+      px(x + c.w * 0.18, y + 10, c.w * 0.64, c.h * 0.42, '#3f8b4f');
+      px(x + c.w * 0.3, y + 2, c.w * 0.4, 16, '#4fa85e');
+    } else if (k === 'table' || k === 'bench') {
+      px(x + 8, y + 8, c.w - 16, 10, '#d8b486');
+      for (i = 0; i < 4; i++) px(x + 16 + i * (c.w - 32) / 3.2, y + 20, 7, c.h - 28, '#8a6338');
+    } else if (k === 'console' || k === 'rack') {
+      for (i = 0; i < 5; i++) px(x + 12, y + 14 + i * (c.h - 28) / 5, c.w - 24, 8, i % 2 ? '#7fd8f0' : '#3f6478');
+    } else if (k === 'rock') {
+      px(x + c.w * 0.12, y + c.h * 0.22, c.w * 0.76, c.h * 0.64, '#7a7f8c');
+      px(x + c.w * 0.28, y + c.h * 0.08, c.w * 0.44, 14, '#949aa8');
+    } else if (k === 'fountain') {
+      px(x + c.w * 0.28, y + c.h * 0.38, c.w * 0.44, c.h * 0.55, '#6fb0d0');
+      px(x + c.w * 0.34, y + 8, c.w * 0.32, c.h * 0.34, '#9fe0f5');
+    } else if (k === 'statue') {
+      px(x + c.w * 0.34, y + 10, c.w * 0.32, c.h * 0.56, '#cfd6de');
+      px(x + c.w * 0.24, y + c.h * 0.62, c.w * 0.52, 12, '#8f96a0');
+    } else if (k === 'antenna') {
+      px(x + c.w * 0.46, y + 8, 10, c.h - 16, '#8f96a0');
+      px(x + c.w * 0.18, y + 16, c.w - 16, 6, '#c8d0da');
+      px(x + c.w * 0.18, y + c.h * 0.52, c.w - 16, 6, '#c8d0da');
+    } else if (k === 'chair') {
+      px(x + 10, y + 8, c.w - 20, c.h - 24, '#8a6338');
+      px(x + 10, y + c.h - 18, c.w - 20, 10, '#6b4a2f');
+    } else {
+      px(x + 8, y + 8, c.w - 16, c.h - 16, 'rgba(255,255,255,0.07)');
+    }
+  }
+
+  function drawNpc(n) {
+    var lab = labelOf(n);
+    var col = colorOf(n);
+    drawPersonOnMain(n.x, n.y, n.size, {
+      skin: '#f0c9a0',
+      shirt: n.dev === null ? n.shirt : (n.sex === 'm' ? (n.dev === 'gay' ? '#a45bff' : '#5aa8d8') : (n.dev === 'la' ? '#2fe0a8' : '#ff7ab8')),
+      sex: n.sex,
+      hair: n.dev === null ? '#3a2a1a' : (n.dev === 'gay' ? '#5b2f8f' : '#1f5b4a'),
+      skirt: n.dev === null ? n.skirt : '#8f7acd',
+      pants: '#24334d',
+      accent: col
+    });
+    pxText(lab, n.x, n.y + n.size * 0.54 + 11, 11, col, 'center');
+    if (n.flash > 0) {
+      ctx.globalAlpha = Math.min(1, n.flash * 2.4);
+      px(n.x - n.size * 0.52, n.y - n.size * 0.52, n.size * 1.04, n.size * 1.04, 'rgba(255,255,255,0.55)');
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function drawMinion(m) {
+    var c = '#6b8dff';
+    px(m.x - m.size * 0.42, m.y - m.size * 0.42, m.size * 0.84, m.size * 0.84, c);
+    px(m.x - m.size * 0.42, m.y - m.size * 0.42, m.size * 0.84, 4, '#a8c0ff');
+    px(m.x - m.size * 0.16, m.y - m.size * 0.34, m.size * 0.11, m.size * 0.2, '#fff');
+    px(m.x + m.size * 0.05, m.y - m.size * 0.34, m.size * 0.11, m.size * 0.2, '#fff');
+    pxText(m.hp + '', m.x, m.y + m.size * 0.55, 10, '#a8c0ff', 'center');
+  }
+
+  function drawBoss(b) {
+    var isP = b.kind === 'pizhou';
+    var col = isP ? '#c85cff' : '#2fe0a8';
+    var s = b.size;
+    ctx.save();
+    ctx.globalAlpha = 0.14;
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(b.x, b.y, s * 0.9, 0, TAU); ctx.fill();
+    ctx.restore();
+
+    drawPersonOnMain(b.x, b.y, s, {
+      skin: '#f0c9a0',
+      shirt: isP ? '#3a1f5c' : '#0f3a33',
+      sex: isP ? 'm' : 'f',
+      hair: isP ? '#12101a' : '#0b1f1a',
+      skirt: '#123a33',
+      mark: col, accent: col, weapon: true,
+      pants: '#1a1a24'
+    });
+
+    var w = s * 1.15, h = 8;
+    var bx = b.x - w / 2, by = b.y - s * 0.76 - 18;
+    px(bx, by, w, h, 'rgba(0,0,0,0.6)');
+    px(bx + 1, by + 1, (w - 2) * (b.hp / b.maxHp), h - 2, col);
+    pxText(b.name, b.x, by - 13, 12, '#ffffff', 'center');
+    pxText(isP ? '怕 LA 波' : '怕 GAY 波', b.x, by + h + 12, 10, col, 'center');
+
+    if (b.flash > 0) {
+      ctx.globalAlpha = Math.min(1, b.flash * 2.4);
+      px(b.x - s / 2, b.y - s / 2, s, s, 'rgba(255,255,255,0.6)');
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function drawHero() {
+    var blink = invuln > 0 && Math.floor(invuln * 12) % 2 === 0;
+    var m = MODES[modeIndex];
+    ctx.globalAlpha = blink ? 0.45 : 1;
+    drawPersonOnMain(hero.x, hero.y, R.heroSize, {
+      skin: '#f0c9a0', shirt: '#2f6f9e', hair: '#3a2a1a',
+      sex: 'm', pants: '#1d2b3f',
+      accent: m.color, weapon: true
+    });
+    ctx.globalAlpha = 1;
+
+    ctx.save();
+    ctx.strokeStyle = m.color;
+    ctx.globalAlpha = 0.8;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 8]);
+    ctx.beginPath();
+    ctx.arc(hero.x, hero.y, R.heroSize * 0.74, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawShot(s) {
+    var ang = Math.atan2(s.vy, s.vx);
+    ctx.save();
+    ctx.globalAlpha = 0.92;
+    ctx.translate(s.x, s.y);
+    ctx.rotate(ang);
+    for (var i = -2; i <= 2; i++) {
+      px(-i * 9 - 7, -4 + Math.abs(i) * 2, 12, 8 - Math.abs(i) * 2, s.color);
+    }
+    px(5, -11, 7, 22, s.color);
+    ctx.restore();
+  }
+
+  function drawBossWave() {
+    if (!bossWave) return;
+    var w = bossWave;
+    var fill = w.type === 'gay' ? 'rgba(176,107,255,0.30)' : 'rgba(47,224,168,0.28)';
+    var edge = w.type === 'gay' ? '#d9a4ff' : '#a6ffe6';
+    var y = w.y - w.thickness / 2;
+    ctx.fillStyle = fill;
+    ctx.fillRect(0, y, world.w, w.thickness);
+    ctx.fillStyle = edge;
+    ctx.globalAlpha = 0.8;
+    for (var x = 0; x < world.w; x += 30) {
+      var hh = 6 + Math.sin((x + w.age * 240) * 0.06) * 8;
+      ctx.fillRect(x, y + w.thickness / 2 - hh / 2, 18, hh);
+      ctx.fillRect(x, y + 4, 18, 4);
+      ctx.fillRect(x, y + w.thickness - 8, 18, 4);
+    }
+    ctx.globalAlpha = 1;
+    pxText(w.type === 'gay' ? 'GAY 波扫射' : 'LA 波扫射', world.w / 2, y - 16, 15, edge, 'center');
+  }
+
+  function drawParticles() {
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      ctx.globalAlpha = Math.max(0, 1 - p.age / p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawRings() {
+    for (var i = 0; i < rings.length; i++) {
+      var r = rings[i], t = r.age / r.life;
+      ctx.globalAlpha = 1 - t;
+      ctx.strokeStyle = r.color;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.r + (r.max - r.r) * t, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawFloaters() {
+    for (var i = 0; i < floaters.length; i++) {
+      var f = floaters[i];
+      ctx.globalAlpha = Math.max(0, 1 - f.age / f.life);
+      pxText(f.text, f.x, f.y, 16, f.color, 'center');
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawJoystick() {
+    if (!joystick || phase !== 'playing') return;
+    var r = 46;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.32)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(joystick.ox, joystick.oy, r, 0, TAU); ctx.stroke();
+    var dx = joystick.dx, dy = joystick.dy;
+    var d = Math.sqrt(dx * dx + dy * dy);
+    if (d > r) { dx = dx / d * r; dy = dy / d * r; }
+    ctx.fillStyle = 'rgba(255,255,255,0.48)';
+    ctx.beginPath(); ctx.arc(joystick.ox + dx, joystick.oy + dy, 20, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  function hudScale() {
+    var cssW = canvas.width / dpr, cssH = canvas.height / dpr;
+    return { s: clamp(Math.min(cssW, cssH) / 520, 0.85, 1.5), w: cssW, h: cssH };
+  }
+
+  function drawHUD() {
+    var sc = hudScale();
+    var s = sc.s, pad = 14 * s, fs = Math.round(19 * s);
+    var i;
+
+    var hx = pad, hy = pad + fs * 0.75;
+    for (i = 0; i < R.hearts; i++) {
+      drawHeart(hx, hy, fs * 0.5, i < hearts);
+      hx += fs * 1.05;
+    }
+    pxText('SCORE ' + (totalScore + score), hx + 8 * s, hy, fs, '#ffffff', 'left');
+
+    var lv = curLevel();
+    pxText('第' + (levelIndex + 1) + '关 · ' + (lv.name || ''), sc.w / 2, hy, fs, '#e8f0ff', 'center');
+    pxText(fmtTime(timeLeft), sc.w - pad, hy, fs, '#ffffff', 'right');
+
+    var dirty = 0;
+    for (i = 0; i < npcs.length; i++) if (npcs[i].dev !== null) dirty++;
+    pxText('未校准 ' + dirty, sc.w - pad, hy + fs * 1.7, Math.round(fs * 0.85), '#ffb3c8', 'right');
+  }
+
+  function drawModeBar() {
+    if (phase !== 'playing' && phase !== 'paused') return;
+    var sc = hudScale();
+    var s = sc.s;
+    var bw = Math.min(150 * s, (sc.w - 60) / 3 - 8);
+    var bh = 52 * s, gap = 8 * s;
+    var totalW = MODES.length * bw + (MODES.length - 1) * gap;
+    var x0 = (sc.w - totalW) / 2;
+    var y0 = sc.h - bh - 16 * s - safeBottom();
+
+    for (var i = 0; i < MODES.length; i++) {
+      var m = MODES[i];
+      var bx = x0 + i * (bw + gap);
+      var active = i === modeIndex;
+      ctx.save();
+      ctx.globalAlpha = active ? 0.97 : 0.55;
+      ctx.fillStyle = 'rgba(8,12,20,0.92)';
+      ctx.fillRect(bx, y0, bw, bh);
+      ctx.strokeStyle = m.color;
+      ctx.lineWidth = active ? 4 : 2;
+      ctx.strokeRect(bx, y0, bw, bh);
+      ctx.restore();
+      pxText(m.key + ' ' + m.label, bx + bw / 2, y0 + bh * 0.36, Math.round(15 * s), m.color, 'center');
+      pxText(m.hint, bx + bw / 2, y0 + bh * 0.72, Math.round(11 * s), '#a8b8cc', 'center');
+    }
+  }
+
+  function drawHeart(x, y, r, full) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = full ? '#ff5d6c' : 'rgba(255,255,255,0.2)';
+    ctx.strokeStyle = 'rgba(0,0,0,0.55)';
+    ctx.lineWidth = Math.max(1.5, r * 0.2);
+    ctx.beginPath();
+    ctx.moveTo(0, r * 0.35);
+    ctx.bezierCurveTo(r * 1.1, -r * 0.6, r * 0.6, -r * 1.15, 0, -r * 0.4);
+    ctx.bezierCurveTo(-r * 0.6, -r * 1.15, -r * 1.1, -r * 0.6, 0, r * 0.35);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  function fmtTime(t) {
+    var total = Math.max(0, Math.ceil(t));
+    var m = Math.floor(total / 60), sec = total - m * 60;
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  function safeBottom() {
+    try {
+      var sa = window.GAME && window.GAME.safeArea;
+      if (sa && sa.bottom) return sa.bottom;
+    } catch (e) {}
+    return 0;
+  }
+
+  function fitFont(text, size, maxW) {
+    var s = size;
+    ctx.font = 'bold ' + Math.round(s) + 'px "Courier New", monospace';
+    while (s > 8 && ctx.measureText(text).width > maxW) {
+      s -= 1;
+      ctx.font = 'bold ' + Math.round(s) + 'px "Courier New", monospace';
+    }
+    return s;
+  }
+
+  function wrapText(text, size, maxW) {
+    ctx.font = 'bold ' + Math.round(size) + 'px "Courier New", monospace';
+    var lines = [], cur = '';
+    for (var i = 0; i < text.length; i++) {
+      var test = cur + text[i];
+      if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = text[i]; }
+      else cur = test;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawOverlay() {
+    var sc = hudScale();
+    var s = clamp(Math.min(sc.w, sc.h) / 520, 0.85, 1.6);
+    var maxW = sc.w - 48;
+    var i;
+
+    if (phase === 'title') {
+      ctx.fillStyle = 'rgba(6,10,16,0.86)';
+      ctx.fillRect(0, 0, sc.w, sc.h);
+      pxText('狗镇波频战争', sc.w / 2, sc.h * 0.26, fitFont('狗镇波频战争', 54 * s, maxW), '#ffd9f2', 'center');
+      pxText('DOGTOWN  WAVE  WAR', sc.w / 2, sc.h * 0.35, 16 * s, '#7fa8c8', 'center');
+      pxText('GAY 波 / LA 波 双向校准 · 五关推进', sc.w / 2, sc.h * 0.44, 19 * s, '#8fe0ff', 'center');
+      pxText('你是哈博士。看标签选对波，把狗镇的人一枪一枪打回直。', sc.w / 2, sc.h * 0.52,
+        fitFont('你是哈博士。看标签选对波，把狗镇的人一枪一枪打回直。', 16 * s, maxW), '#d6f0d0', 'center');
+      pxText('WASD / 方向键 移动   ·   空格 开火   ·   1 2 3 切波   ·   Q E 轮换',
+        sc.w / 2, sc.h * 0.60, fitFont('WASD / 方向键 移动   ·   空格 开火   ·   1 2 3 切波   ·   Q E 轮换', 14 * s, maxW), '#a8b8cc', 'center');
+      pxText('点击 或 按任意键 开始', sc.w / 2, sc.h * 0.72, 20 * s, '#ffe9a8', 'center');
+      return;
+    }
+
+    if (phase === 'story') {
+      var lv = curLevel();
+      var stories = lv.stories || [];
+      var txt = stories[storyIndex] || '';
+      ctx.fillStyle = 'rgba(6,10,16,0.88)';
+      ctx.fillRect(0, 0, sc.w, sc.h);
+
+      pxText('第' + (levelIndex + 1) + '关 · ' + (lv.name || ''), sc.w / 2, sc.h * 0.19, 34 * s, '#ffd9a8', 'center');
+      pxText(lv.sub || '', sc.w / 2, sc.h * 0.26, 15 * s, '#8fa0b8', 'center');
+
+      var lines = wrapText(txt, 18 * s, maxW * 0.88);
+      var startY = sc.h * 0.37;
+      for (i = 0; i < lines.length && i < 7; i++) {
+        pxText(lines[i], sc.w / 2, startY + i * 30 * s, 18 * s, '#e8f0f8', 'center');
+      }
+
+      pxText('▶ 点击 / 按任意键继续  (' + (storyIndex + 1) + '/' + Math.max(1, stories.length) + ')',
+        sc.w / 2, sc.h * 0.78, 16 * s, '#a8ffd0', 'center');
+      return;
+    }
+
+    if (phase === 'levelclear') {
+      ctx.fillStyle = 'rgba(6,10,16,0.72)';
+      ctx.fillRect(0, 0, sc.w, sc.h);
+      pxText('校准完成', sc.w / 2, sc.h * 0.38, 46 * s, '#a8ffd0', 'center');
+      pxText('第' + (levelIndex + 1) + '关 · ' + (curLevel().name || ''), sc.w / 2, sc.h * 0.48, 19 * s, '#e8f0f8', 'center');
+      pxText('总分 ' + totalScore, sc.w / 2, sc.h * 0.57, 26 * s, '#ffe9a8', 'center');
+      pxText('▶ 点击进入下一关', sc.w / 2, sc.h * 0.70, 18 * s, '#8fe0ff', 'center');
+      return;
+    }
+
+    if (phase === 'won' || phase === 'lost') {
+      ctx.fillStyle = 'rgba(6,10,16,0.82)';
+      ctx.fillRect(0, 0, sc.w, sc.h);
+      pxText(phase === 'won' ? '全城归零' : '波频失控', sc.w / 2, sc.h * 0.34,
+        46 * s, phase === 'won' ? '#ffd9a8' : '#ff9d8a', 'center');
+      var sub = phase === 'won'
+        ? '狗镇恢复正常。哈博士删掉了那条参数。'
+        : '不是所有人都被救了回来。';
+      pxText(sub, sc.w / 2, sc.h * 0.46, fitFont(sub, 18 * s, maxW), '#e8f0f8', 'center');
+      pxText('最终得分 ' + totalScore, sc.w / 2, sc.h * 0.55, 26 * s, '#ffffff', 'center');
+      pxText('点击 / 按任意键重来', sc.w / 2, sc.h * 0.70, 18 * s, '#a8ffd0', 'center');
+      return;
+    }
+
+    if (paused) {
+      ctx.fillStyle = 'rgba(6,10,16,0.66)';
+      ctx.fillRect(0, 0, sc.w, sc.h);
+      pxText('暂停', sc.w / 2, sc.h * 0.46, 42 * s, '#ffffff', 'center');
+      pxText('P / Esc 继续', sc.w / 2, sc.h * 0.57, 17 * s, '#b8c8e0', 'center');
+    }
+  }
+
+  /* ============================================================
+   * 14. 按钮
+   * ============================================================ */
+  function buildButtons() {
+    var sc = hudScale();
+    var s = sc.s, r = 28 * s, pad = 12 * s;
+    var topY = pad + r + 26 * s;
+    var list = [
+      { id: 'orient', x: sc.w - pad - r, y: topY, r: r, icon: 'orient' },
+      { id: 'pause', x: sc.w - pad - r, y: topY + r * 2 + 10 * s, r: r, icon: 'pause' },
+      { id: 'mute', x: sc.w - pad - r, y: topY + (r * 2 + 10 * s) * 2, r: r, icon: 'mute' }
+    ];
+    var fr = 40 * s;
+    list.push({
+      id: 'fire',
+      x: sc.w - fr - 20 * s,
+      y: sc.h - fr - 96 * s - safeBottom(),
+      r: fr, icon: 'fire'
+    });
+    buttons = list;
+  }
+
+  function hitButton(x, y) {
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var dx = x - b.x, dy = y - b.y;
+      if (Math.sqrt(dx * dx + dy * dy) <= b.r * 1.2) return b;
+    }
+    return null;
+  }
+
+  function drawButtons() {
+    if (phase !== 'playing' && phase !== 'paused') return;
+    buildButtons();
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var fl = buttonFlash[b.id] || 0;
+      if (fl > 0) buttonFlash[b.id] = Math.max(0, fl - 1 / 60);
+      var active = false;
+      for (var pk in buttonPointers) if (buttonPointers[pk] === b.id) active = true;
+      var lit = active || fl > 0;
+
+      if (b.icon === 'fire') {
+        ctx.save();
+        ctx.globalAlpha = lit ? 0.95 : 0.62;
+        ctx.fillStyle = lit ? 'rgba(255,180,120,0.92)' : 'rgba(10,16,26,0.8)';
+        ctx.strokeStyle = 'rgba(255,200,150,0.72)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, TAU); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        pxText('FIRE', b.x, b.y, Math.round(14 * (b.r / 40)), lit ? '#201008' : '#ffe0c0', 'center');
+        continue;
+      }
+
+      ctx.save();
+      ctx.globalAlpha = lit ? 0.95 : 0.6;
+      ctx.fillStyle = lit ? 'rgba(159,232,255,0.9)' : 'rgba(10,16,26,0.78)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.48)';
+      ctx.lineWidth = Math.max(1.5, b.r * 0.07);
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, TAU); ctx.fill(); ctx.stroke();
+
+      ctx.strokeStyle = lit ? '#06202e' : '#eaf8ff';
+      ctx.lineWidth = Math.max(2, b.r * 0.1);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath();
+
+      if (b.icon === 'orient') {
+        var w2 = b.r * 0.62, h2 = b.r * 0.46;
+        ctx.strokeRect(b.x - w2 / 2, b.y - h2 / 2, h2 * 0.85, w2 * 0.7);
+        ctx.strokeRect(b.x - w2 / 2 + h2 * 0.7, b.y - h2 / 2 + h2 * 0.25, w2 * 0.88, h2 * 0.72);
+      } else if (b.icon === 'pause') {
+        var bw = b.r * 0.15, bh2 = b.r * 0.6, gap = b.r * 0.16;
+        if (paused) {
+          ctx.moveTo(b.x - b.r * 0.18, b.y - bh2 / 2);
+          ctx.lineTo(b.x + b.r * 0.34, b.y);
+          ctx.lineTo(b.x - b.r * 0.18, b.y + bh2 / 2);
+          ctx.closePath();
+        } else {
+          ctx.rect(b.x - gap - bw, b.y - bh2 / 2, bw, bh2);
+          ctx.rect(b.x + gap, b.y - bh2 / 2, bw, bh2);
+        }
+      } else if (b.icon === 'mute') {
+        var cr = b.r * 0.26;
+        ctx.moveTo(b.x - cr * 1.3, b.y - cr * 0.45);
+        ctx.lineTo(b.x - cr * 0.55, b.y - cr * 0.45);
+        ctx.lineTo(b.x + cr * 0.25, b.y - cr * 1.15);
+        ctx.lineTo(b.x + cr * 0.25, b.y + cr * 1.15);
+        ctx.lineTo(b.x - cr * 0.55, b.y + cr * 0.45);
+        ctx.lineTo(b.x - cr * 1.3, b.y + cr * 0.45);
+        ctx.closePath();
+        if (muted) {
+          ctx.moveTo(b.x + cr * 0.7, b.y - cr * 0.5);
+          ctx.lineTo(b.x + cr * 1.65, b.y + cr * 0.5);
+          ctx.moveTo(b.x + cr * 1.65, b.y - cr * 0.5);
+          ctx.lineTo(b.x + cr * 0.7, b.y + cr * 0.5);
+        } else {
+          ctx.moveTo(b.x + cr * 0.62, b.y - cr * 0.55);
+          ctx.quadraticCurveTo(b.x + cr * 1.32, b.y, b.x + cr * 0.62, b.y + cr * 0.55);
+        }
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* ============================================================
+   * 15. 主循环
+   * ============================================================ */
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!lastFrame) lastFrame = now;
+    var dt = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
+    lastFrame = now;
+    fpsN++; fpsAcc += dt;
+    if (fpsAcc >= 0.5) { fps = Math.round(fpsN / fpsAcc); fpsN = 0; fpsAcc = 0; }
+
+    if (!paused) update(dt);
+    render();
+  }
+
+  /* ============================================================
+   * 16. 自检 / 宿主
+   * ============================================================ */
+  function emit(type, payload) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ source: 'dsh-game-studio', type: type, payload: payload }, '*');
+      }
+    } catch (e) {}
+  }
+
+  function round2(v) {
+    if (typeof v !== 'number') return v;
+    if (isNaN(v)) return 0;
+    var r = Math.round(v * 100) / 100;
+    return r === 0 ? 0 : r;
+  }
+
+  window.__gameState = function () {
+    return {
+      phase: phase,
+      level: levelIndex,
+      score: round2(totalScore + score),
+      hearts: round2(hearts),
+      time: round2(timeLeft),
+      hero: { x: round2(hero.x), y: round2(hero.y) },
+      npcs: npcs.map(function (n) {
+        return { x: round2(n.x), y: round2(n.y), sex: n.sex, dev: n.dev || 'none' };
+      }),
+      minions: minions.map(function (m) { return { x: round2(m.x), y: round2(m.y) }; }),
+      bosses: bosses.filter(function (b) { return b.alive; }).map(function (b) {
+        return { x: round2(b.x), y: round2(b.y), kind: b.kind, hp: b.hp };
+      }),
+      pickups: [],
+      world: { w: world.w, h: world.h },
+      fps: round2(fps)
+    };
+  };
+
+  /* 自动游玩：由 playtest 每秒调用约 10 次。
+   * 走到最近的受污染 NPC 旁，切对波，开火。 */
+  window.__autoplay = function (state) {
+    if (!state) return;
+    // 剧情与过场：推进，好让自动测试能走完五关
+    if (state.phase === 'story') { advanceStory(); return; }
+    if (state.phase === 'levelclear') { if (clearTimer <= 0) nextLevel(); return; }
+    if (state.phase !== 'playing') return;
+    var target = null, bd = 1e9, i;
+
+    // 傀儡优先：只有静默波能拆，靠太近会掉血
+    var nearMinion = null, md = 1e9;
+    for (i = 0; i < minions.length; i++) {
+      var dm = dist(minions[i].x, minions[i].y, hero.x, hero.y);
+      if (dm < md) { md = dm; nearMinion = minions[i]; }
+    }
+    if (nearMinion && md < 300) {
+      modeIndex = 2;
+      fireAt(nearMinion.x, nearMinion.y);
+      return;
+    }
+    for (i = 0; i < npcs.length; i++) {
+      var n = npcs[i];
+      if (!n.dev) continue;
+      var d = dist(n.x, n.y, hero.x, hero.y);
+      if (d < bd) { bd = d; target = n; }
+    }
+    if (!target) {
+      for (i = 0; i < bosses.length; i++) {
+        if (!bosses[i].alive) continue;
+        var db = dist(bosses[i].x, bosses[i].y, hero.x, hero.y);
+        if (db < bd) { bd = db; target = bosses[i]; }
+      }
+      if (target) {
+        modeIndex = target.kind === 'pizhou' ? 1 : 0;
+      }
+    } else {
+      modeIndex = target.dev === 'gay' ? 0 : 1;
+    }
+    if (!target) return;
+
+    var ang = Math.atan2(target.y - hero.y, target.x - hero.x);
+    hero.dir = Math.cos(ang) >= 0 ? 1 : -1;
+    if (bd > 150) {
+      var nx = hero.x + Math.cos(ang) * R.heroSpeed * 0.09;
+      var ny = hero.y + Math.sin(ang) * R.heroSpeed * 0.09;
+      if (!isBlocked(nx, hero.y, R.heroSize * 0.32)) hero.x = nx;
+      if (!isBlocked(hero.x, ny, R.heroSize * 0.32)) hero.y = ny;
+      hero.x = clamp(hero.x, R.heroSize * 0.5, world.w - R.heroSize * 0.5);
+      hero.y = clamp(hero.y, R.heroSize * 0.5, world.h - R.heroSize * 0.5);
+    }
+    fireAt(target.x, target.y);
+  };
+
+  /* 角色特写：侧栏缩略图与 playtest 用。
+   * 角色由 drawPerson 在代码中绘制，所以必须保留。 */
+  window.__renderSlots = function (size) {
+    size = size || 256;
+    var out = {};
+    var defs = {
+      hero: { sex: 'm', shirt: '#2f6f9e', hair: '#3a2a1a', accent: '#2fe0a8', weapon: true },
+      enemy: { sex: 'm', shirt: '#a45bff', hair: '#5b2f8f', accent: '#c79bff', mark: '#b06bff' }
+    };
+    var keys2 = Object.keys(defs);
+    for (var ki = 0; ki < keys2.length; ki++) {
+      var key = keys2[ki], d = defs[key];
+      var c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      var g = c.getContext('2d');
+      drawPerson(g, size / 2, size / 2, size * 0.86, {
+        skin: '#f0c9a0', shirt: d.shirt, hair: d.hair,
+        sex: d.sex, accent: d.accent, weapon: d.weapon, mark: d.mark,
+        pants: '#24334d', skirt: d.shirt
+      });
+      out[key] = c.toDataURL('image/png');
+    }
+    return out;
+  };
+
+  var rendersPosted = false;
+  function postRenders() {
+    if (rendersPosted) return;
+    rendersPosted = true;
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ source: 'dsh-game-studio', type: 'renders', renders: window.__renderSlots(256) }, '*');
+      }
+    } catch (e) {}
+  }
+
+  window.addEventListener('error', function (e) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ source: 'dsh-game-studio', type: 'error', message: String(e && e.message || e).slice(0, 300) }, '*');
+      }
+    } catch (_) {}
+  });
+
+  /* ============================================================
+   * 17. resize / 指针 / 启动
+   * ============================================================ */
+  function loadOrientation() {
+    var fromRules = (GAME.rules && GAME.rules.orientation) || GAME.orientation;
+    if (ORIENT_MODES.indexOf(fromRules) >= 0) return fromRules;
+    return 'landscape';
+  }
+  function cycleOrientation() {
+    orientationMode = ORIENT_MODES[(ORIENT_MODES.indexOf(orientationMode) + 1) % ORIENT_MODES.length];
+    resize();
+  }
+  function worldIsLandscape(cssW, cssH) {
+    if (orientationMode === 'portrait') return false;
+    if (orientationMode === 'landscape') return true;
+    return cssW >= cssH;
+  }
+
+  function resize() {
+    var cssW = window.innerWidth || 1280;
+    var cssH = window.innerHeight || 720;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = cssH + 'px';
+
+    var landscape = worldIsLandscape(cssW, cssH);
+    var nw = landscape ? 1280 : 720;
+    var nh = landscape ? 720 : 1280;
+    if (nw !== world.w || nh !== world.h) {
+      world.w = nw; world.h = nh;
+    }
+    fitScale = Math.min(cssW / world.w, cssH / world.h);
+    ox = (cssW - world.w * fitScale) / 2;
+    oy = (cssH - world.h * fitScale) / 2;
+    buildButtons();
+  }
+
+  function pressButton(b) {
+    buttonFlash[b.id] = 0.16;
+    if (b.id === 'orient') { cycleOrientation(); return; }
+    if (b.id === 'pause') { if (phase === 'playing') paused = !paused; return; }
+    if (b.id === 'mute') { muted = !muted; return; }
+  }
+
+  canvas.addEventListener('pointerdown', function (e) {
+    ensureAudio();
+    if (canvas.focus) canvas.focus();
+    var b = hitButton(e.clientX, e.clientY);
+    if (b) {
+      buttonPointers[e.pointerId] = b.id;
+      if (b.id === 'fire') {
+        autoFire = true;
+        fireNearest();
+      } else pressButton(b);
+      e.preventDefault();
+      return;
+    }
+    if (phase === 'title') { startRun(); return; }
+    if (phase === 'story') { advanceStory(); return; }
+    if (phase === 'levelclear') { if (clearTimer <= 0) nextLevel(); return; }
+    if (phase === 'won' || phase === 'lost') { if (restartGuard <= 0) startRun(); return; }
+    if (phase === 'playing') {
+      if (paused) return;
+      if (e.pointerType === 'mouse') {
+        var wx = (e.clientX - ox) / fitScale;
+        var wy = (e.clientY - oy) / fitScale;
+        autoFire = true;
+        fireAt(wx, wy);
+        e.preventDefault();
+        return;
+      }
+      if (!joystick) {
+        joystick = { id: e.pointerId, ox: e.clientX, oy: e.clientY, dx: 0, dy: 0 };
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      e.preventDefault();
+    }
+  });
+
+  canvas.addEventListener('pointermove', function (e) {
+    if (!joystick || e.pointerId !== joystick.id) return;
+    joystick.dx = e.clientX - joystick.ox;
+    joystick.dy = e.clientY - joystick.oy;
+    e.preventDefault();
+  });
+
+  function releasePointer(e) {
+    var was = buttonPointers[e.pointerId];
+    delete buttonPointers[e.pointerId];
+    if (was === 'fire') {
+      var stillFire = false;
+      for (var k in buttonPointers) if (buttonPointers[k] === 'fire') stillFire = true;
+      if (!stillFire) autoFire = false;
+    }
+    if (joystick && e.pointerId === joystick.id) joystick = null;
+  }
+  canvas.addEventListener('pointerup', releasePointer);
+  canvas.addEventListener('pointercancel', releasePointer);
+  canvas.addEventListener('pointerleave', releasePointer);
+
+  window.addEventListener('blur', function () {
+    keys = Object.create(null);
+    joystick = null;
+    autoFire = false;
+    if (phase === 'playing') paused = true;
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      keys = Object.create(null);
+      joystick = null;
+      autoFire = false;
+      if (phase === 'playing') paused = true;
+    }
+  });
+
+  // 启动
+  resize();
+  window.addEventListener('resize', resize);
+  buildLevel(0);
+  phase = 'title';
+  requestAnimationFrame(frame);
+  postRenders();
+})();
+</script>
+</body></html>

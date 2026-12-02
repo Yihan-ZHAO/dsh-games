@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
 <title>狗镇波频战争</title>
 <style>html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}</style></head><body><canvas id="game" tabindex="0"></canvas>
-<script>window.addEventListener("keydown",function(e){if(e.key==="Escape")try{parent.postMessage({type:"dsh-wall-escape"},"*")}catch(_){}});window.GAME={"title":"狗镇波频战争","rules":{"heroSpeed":250,"heroSize":64,"npcSize":52,"npcSpeed":46,"shotCooldown":0.22,"beamSpeed":780,"beamRange":660,"bossHp":6,"minionSpeed":88,"minionSize":40,"minionHp":2,"uiScale":1,"crawlSpeed":0.105,"levels":[{"name":"南城花园","sub":"花园","note":"月季花坛下方埋着第一台便携发射器","npcCount":7,"boss":"none","palette":{"sky":"#78c4ff","grass":["#5aa832","#4f9c2c","#63b43a"],"soil":"#7a5230","stone":"#8f8f8f","wood":"#a8763f","leaf":"#2f7d24","accent":"#f2d16b","glow":"#9be36f"},"music":{"key":261.63,"tempo":88,"prog":[0,5,3,4],"scale":[0,2,3,5,7,8,10],"melody":[0,4,7,4,5,4,2,0,3,5,7,9,7,5,4,2],"timp":[1,0,0,1]},"coverKinds":["leaf","tree","flower","plank"],"coverCount":14},{"name":"共振实验楼","sub":"实验室","note":"桌椅被推到过道，当成了掩体","npcCount":11,"boss":"none","palette":{"sky":"#4a5568","grass":["#6b7280","#5f6673","#767e8c"],"soil":"#3f4550","stone":"#8f8f8f","wood":"#b08a52","leaf":"#4f7d6b","accent":"#7fd8f0","glow":"#8ff0ff"},"music":{"key":220,"tempo":104,"prog":[0,3,4,5],"scale":[0,2,3,5,7,8,10],"melody":[0,3,5,3,7,5,3,2,0,2,3,5,3,2,0,-1],"timp":[1,0,1,0]},"coverKinds":["plank","stone","iron","shelf"],"coverCount":17},{"name":"中央广场","sub":"广场","note":"貔貔周把装置架在钟楼上，拿整个广场当扬声器","npcCount":11,"boss":"pizhou","palette":{"sky":"#8fb6d9","grass":["#9aa3ad","#8d96a1","#a5aeb8"],"soil":"#6c7480","stone":"#9a9a9a","wood":"#b07a44","leaf":"#4a8f4f","accent":"#e8c46a","glow":"#ffd9a8"},"music":{"key":293.66,"tempo":96,"prog":[0,4,5,3],"scale":[0,2,3,5,7,8,10],"melody":[0,2,4,2,7,5,4,2,0,-1,5,4,2,0,-1,-1],"timp":[1,1,0,1]},"coverKinds":["stone","water","lamp","bench"],"coverCount":14},{"name":"算法塔","sub":"算法塔","note":"每一束 L 波的落点，她都提前算过","npcCount":11,"boss":"n","palette":{"sky":"#1e2437","grass":["#2c3348","#262c40","#333b52"],"soil":"#1a1f2e","stone":"#4a5470","wood":"#6b5a8f","leaf":"#3f5f8f","accent":"#b06bff","glow":"#d9a4ff"},"music":{"key":174.61,"tempo":120,"prog":[0,1,4,3],"scale":[0,2,3,5,7,8,11],"melody":[0,1,4,1,6,4,1,0,8,6,4,1,0,-1,1,-1],"timp":[1,0,1,1]},"coverKinds":["server","iron","shelf","stone"],"coverCount":16},{"name":"三毛峰","sub":"山顶阵列","note":"波束偏了 3.7 度，打在自己脚边","npcCount":13,"boss":"both","palette":{"sky":"#5f7fa8","grass":["#57694a","#4d5f41","#617456"],"soil":"#4a3d2e","stone":"#7a7f8c","wood":"#8a6a45","leaf":"#2f6b3a","accent":"#7ee0a8","glow":"#ffe9a8"},"music":{"key":196,"tempo":128,"prog":[0,5,3,4],"scale":[0,2,3,5,7,8,10],"melody":[0,2,3,7,10,7,3,2,0,-1,10,7,3,2,0,-1],"timp":[1,1,1,0]},"coverKinds":["rock","leaf","iron","ore"],"coverCount":18}],"crawl":["很久以前，在一个叫狗镇的镇上……","狗镇理工大学材料学楼的深夜，博士生貔貔周在示波器上看见了一条不该存在的曲线。两段相邻的频段在特定条件下会互相耦合，叠加成一条能把人的取向整体推过去的波。他把这段频率命名为 G 波。","实验的当晚，装置漏了能。貔貔周成为第一个被 G 波正面击中的人。第二天早上，他照常打卡，照常和女友吃饭，照常说着那些他以为别人会信的话。他管这叫「正常」。","一个月里，他的心思开始跑偏。他相信只要把整座狗镇调到同一个频率，就再没有人会问「你是什么」这种问题。","可 G 波的末端材料他始终做不出来。于是他请——或者说，扣下了——材料学哈博士，替他把装置改装到能架上山。","哈博士很配合。他在电源模块里多焊了一块小板子，那块板子把 G 波整段反相。反相后的波，他叫它 L 波。同一周，隔壁楼的女同事 N 博士，用貔貔周公开的耦合公式，加上自己写了七年的算法，独立算出了第二条 L 波。没有人知道谁的更早。","南城花园。共振实验楼。中央广场。算法塔。三毛峰。","法律还没来得及给这些波起名字，狗镇已经先打起来了。街上站着真 gay，真拉，也站着被顺手扫过去的直男直女。","你是哈博士。装置在你手里，三档频率，随时切换：G 波 —— 把直男推成 gay，把直女推成 T；也是唯一能解掉「娘炮」和「拉」的频率。","L 波 —— 把直男推成娘炮，把直女推成拉；唯一能解掉「gay」和「T」的频率。S 波 —— 静默波，只把人推开，N 博士的算法傀儡只有它拆得动。","看清每个人头顶的标签，选对频率，把这座山上的人一个一个调回去。狗镇波频战争。现在开始。"],"crawlSeconds":1.5,"recordTop":5,"radiateMin":2,"radiateMax":4},"slots":{"hero":{"tile":false,"custom":false},"enemy":{"tile":false,"custom":false},"background":{"tile":false,"custom":false}},"assets":{"hero":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBMaXR0bGUgcm91bmQgYWR2ZW50dXJlciwgZmFjaW5nIHRoZSB2aWV3ZXIuIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjIyOCIgcng9IjU4IiByeT0iMTYiIGZpbGw9IiMxZjRkMmUiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJhY2twYWNrIC0tPgogIDxyZWN0IHg9IjU2IiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjEyIiBmaWxsPSIjZThhMTNjIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik01NiAxMzJoNDAiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPCEtLSBMZWdzIC0tPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjMmY2YjRmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEzNCIgeT0iMTY4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJmNmI0ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvb3RzIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIxOTgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMiIgcng9IjEwIiBmaWxsPSIjN2E0YTJiIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMTk4IiB3aWR0aD0iNDIiIGhlaWdodD0iMjIiIHJ4PSIxMCIgZmlsbD0iIzdhNGEyYiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc2IDk2YzAtMjYgMjAtNDYgNDYtNDZoMTJjMjYgMCA0NiAyMCA0NiA0NnY2MmMwIDIyLTE2IDQwLTM4IDQyaC0yOGMtMjItMi0zOC0yMC0zOC00MnoiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBCZWx0IC0tPgogIDxyZWN0IHg9Ijc2IiB5PSIxNTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTQiIGZpbGw9IiMyYjFiMTIiLz4KICA8cmVjdCB4PSIxMTgiIHk9IjE0OCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2YyYzE0ZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIFNjYXJmIGtub3QgLS0+CiAgPHBhdGggZD0iTTk2IDk4YzggOCAyMCAxMiAzMiAxMnMyNC00IDMyLTEybC0xMCAxOGMtNiA2LTE2IDgtMjIgOHMtMTYtMi0yMi04eiIgZmlsbD0iIzNmOGY1YSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEFybXMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9IjEwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iMTUiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMDgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1NCIgcng9IjE1IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iMTcwIiByPSIxNCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIGN4PSIxOTciIGN5PSIxNzAiIHI9IjE0IiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gSGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSI4MiIgcj0iNDIiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBFeWVzIC0tPgogIDxlbGxpcHNlIGN4PSIxMTIiIGN5PSI3OCIgcng9IjYiIHJ5PSI4IiBmaWxsPSIjMmIxYjEyIi8+CiAgPGVsbGlwc2UgY3g9IjE0NiIgY3k9Ijc4IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NSIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iNzUiIHI9IjIuNCIgZmlsbD0iI2ZmZmZmZiIvPgogIDwhLS0gQ2hlZWtzIC0tPgogIDxjaXJjbGUgY3g9Ijk4IiBjeT0iOTIiIHI9IjciIGZpbGw9IiNmMDhhNmUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1OCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjZjA4YTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIE1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0xMTggOTZjNCA1IDE2IDUgMjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGF0IC0tPgogIDxwYXRoIGQ9Ik04NCA2NmMwLTIwIDE2LTM2IDM2LTM2aDE2YzIwIDAgMzYgMTYgMzYgMzZ2MTRIODR6IiBmaWxsPSIjM2Y4ZjVhIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9Ijc4IiB5PSI3MiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMyZjZiNGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+Cjwvc3ZnPgo=","enemy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHcnVtcHkgc3Bpa3kgYmxvYi4gRmxhdCBjYXJ0b29uLCBkYXJrIG91dGxpbmUuIC0tPgogIDxlbGxpcHNlIGN4PSIxMjgiIGN5PSIyMzAiIHJ4PSI2MiIgcnk9IjE0IiBmaWxsPSIjMWY0ZDJlIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPCEtLSBTcGlrZXMgLS0+CiAgPHBhdGggZD0iTTEyOCAyNmwxNCAzNC0zOCA4eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNzQgNTJsMzAgMjAtMzAgMjR6IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xODIgNTJsLTMwIDIwIDMwIDI0eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTk2IDExNmwtMzAgNiAxMiAzMHoiIGZpbGw9IiM1YTRhOGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTYwIDExNmwzMCA2LTEyIDMweiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc4IDgyYzAtMzggMjQtNTggNTAtNThzNTAgMjAgNTAgNThjMCA2MC0yMiA4OC01MCA4OHMtNTAtMjgtNTAtODh6IiBmaWxsPSIjOGE3NGQ2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gQmVsbHkgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjE1MCIgcng9IjI4IiByeT0iMjIiIGZpbGw9IiNjM2I0ZjAiIG9wYWNpdHk9IjAuODUiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPHBhdGggZD0iTTk2IDEwNGM4LTEwIDE2LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTM4IDEwNGM2LTEwIDE0LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMDciIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8IS0tIEFuZ3J5IGJyb3dzIC0tPgogIDxwYXRoIGQ9Ik05NCA5MGwyMCA2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MiA5MGwtMjAgNiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTW91dGggLS0+CiAgPHBhdGggZD0iTTExMiAxMzZjMTItMTAgMjItMTAgMzIgMCIgZmlsbD0iIzJiMWIxMiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVGVldGggLS0+CiAgPHBhdGggZD0iTTExOCAxMzZsNSA5IDUtOSA1IDkgNS05IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBGZWV0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSIxNTYiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgo8L3N2Zz4K","background":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PCEtLSBQbGFjZWhvbGRlciBmb3IgIuWcuuaZr+iDjOaZryI7IGRyYXcgb3ZlciB0aGlzIGZpbGUgb3IgZ2VuZXJhdGUgYXJ0IGZvciB0aGUgc2xvdC4gLS0+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9ImhzbCgyOTUgMzAlIDc4JSkiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE4NCIgZmlsbD0iaHNsKDI5NSA0NSUgMjIlKSI+5Zy6PC90ZXh0Pjwvc3ZnPgo="}};</script>
+<script>window.addEventListener("keydown",function(e){if(e.key==="Escape")try{parent.postMessage({type:"dsh-wall-escape"},"*")}catch(_){}});window.GAME={"title":"狗镇波频战争","rules":{"heroSpeed":250,"heroSize":64,"npcSize":52,"npcSpeed":46,"shotCooldown":0.22,"beamSpeed":780,"beamRange":660,"bossHp":6,"minionSpeed":88,"minionSize":40,"minionHp":2,"uiScale":1,"crawlSpeed":0.105,"levels":[{"name":"南城花园","sub":"花园","note":"月季花坛下方埋着第一台便携发射器","npcCount":7,"boss":"none","palette":{"sky":"#78c4ff","grass":["#5aa832","#4f9c2c","#63b43a"],"soil":"#7a5230","stone":"#8f8f8f","wood":"#a8763f","leaf":"#2f7d24","accent":"#f2d16b","glow":"#9be36f"},"music":{"key":220,"tempo":92,"prog":[0,5,3,6],"scale":[0,2,3,5,7,8,10],"melody":[0,2,4,2,5,4,2,0,3,4,5,4,2,0,-1,-1],"timp":[1,0,1,0]},"coverKinds":["leaf","tree","flower","plank"],"coverCount":14},{"name":"共振实验楼","sub":"实验室","note":"桌椅被推到过道，当成了掩体","npcCount":11,"boss":"none","palette":{"sky":"#4a5568","grass":["#6b7280","#5f6673","#767e8c"],"soil":"#3f4550","stone":"#8f8f8f","wood":"#b08a52","leaf":"#4f7d6b","accent":"#7fd8f0","glow":"#8ff0ff"},"music":{"key":196,"tempo":108,"prog":[0,3,4,5],"scale":[0,2,3,5,7,8,10],"melody":[0,3,5,3,7,5,3,2,0,2,3,5,3,2,0,-1],"timp":[1,0,1,1]},"coverKinds":["plank","stone","iron","shelf"],"coverCount":17},{"name":"中央广场","sub":"广场","note":"貔貔周把装置架在钟楼上，拿整个广场当扬声器","npcCount":11,"boss":"pizhou","palette":{"sky":"#8fb6d9","grass":["#9aa3ad","#8d96a1","#a5aeb8"],"soil":"#6c7480","stone":"#9a9a9a","wood":"#b07a44","leaf":"#4a8f4f","accent":"#e8c46a","glow":"#ffd9a8"},"music":{"key":293.66,"tempo":96,"prog":[0,4,5,3],"scale":[0,2,3,5,7,8,10],"melody":[0,2,4,2,7,5,4,2,0,-1,5,4,2,0,-1,-1],"timp":[1,1,0,1]},"coverKinds":["stone","water","lamp","bench"],"coverCount":14},{"name":"算法塔","sub":"算法塔","note":"每一束 L 波的落点，她都提前算过","npcCount":11,"boss":"n","palette":{"sky":"#1e2437","grass":["#2c3348","#262c40","#333b52"],"soil":"#1a1f2e","stone":"#4a5470","wood":"#6b5a8f","leaf":"#3f5f8f","accent":"#b06bff","glow":"#d9a4ff"},"music":{"key":174.61,"tempo":120,"prog":[0,1,4,3],"scale":[0,2,3,5,7,8,11],"melody":[0,1,4,1,6,4,1,0,8,6,4,1,0,-1,1,-1],"timp":[1,0,1,1]},"coverKinds":["server","iron","shelf","stone"],"coverCount":16},{"name":"三毛峰","sub":"山顶阵列","note":"波束偏了 3.7 度，打在自己脚边","npcCount":13,"boss":"both","palette":{"sky":"#5f7fa8","grass":["#57694a","#4d5f41","#617456"],"soil":"#4a3d2e","stone":"#7a7f8c","wood":"#8a6a45","leaf":"#2f6b3a","accent":"#7ee0a8","glow":"#ffe9a8"},"music":{"key":196,"tempo":128,"prog":[0,5,3,4],"scale":[0,2,3,5,7,8,10],"melody":[0,2,3,7,10,7,3,2,0,-1,10,7,3,2,0,-1],"timp":[1,1,1,0]},"coverKinds":["rock","leaf","iron","ore"],"coverCount":18}],"crawl":["很久以前，在一个叫狗镇的镇上……","狗镇理工大学材料学楼的深夜，博士生貔貔周在示波器上看见了一条不该存在的曲线。两段相邻的频段在特定条件下会互相耦合，叠加成一条能把人的取向整体推过去的波。他把这段频率命名为 G 波。","实验的当晚，装置漏了能。貔貔周成为第一个被 G 波正面击中的人。第二天早上，他照常打卡，照常和女友吃饭，照常说着那些他以为别人会信的话。他管这叫「正常」。","一个月里，他的心思开始跑偏。他相信只要把整座狗镇调到同一个频率，就再没有人会问「你是什么」这种问题。","可 G 波的末端材料他始终做不出来。于是他请——或者说，扣下了——材料学哈博士，替他把装置改装到能架上山。","哈博士很配合。他在电源模块里多焊了一块小板子，那块板子把 G 波整段反相。反相后的波，他叫它 L 波。同一周，隔壁楼的女同事 N 博士，用貔貔周公开的耦合公式，加上自己写了七年的算法，独立算出了第二条 L 波。没有人知道谁的更早。","南城花园。共振实验楼。中央广场。算法塔。三毛峰。","法律还没来得及给这些波起名字，狗镇已经先打起来了。街上站着真 gay，真拉，也站着被顺手扫过去的直男直女。","你是哈博士。装置在你手里，三档频率，随时切换：G 波 —— 把直男推成 gay，把直女推成 T；也是唯一能解掉「娘炮」和「拉」的频率。","L 波 —— 把直男推成娘炮，把直女推成拉；唯一能解掉「gay」和「T」的频率。S 波 —— 静默波，只把人推开，N 博士的算法傀儡只有它拆得动。","看清每个人头顶的标签，选对频率，把这座山上的人一个一个调回去。狗镇波频战争。现在开始。"],"crawlSeconds":1.5,"recordTop":5,"bossFireMin":3,"bossFireMax":13,"bossSpeed":62,"bossBeamSpeed":720},"slots":{"hero":{"tile":false,"custom":false},"enemy":{"tile":false,"custom":false},"background":{"tile":false,"custom":false}},"assets":{"hero":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBMaXR0bGUgcm91bmQgYWR2ZW50dXJlciwgZmFjaW5nIHRoZSB2aWV3ZXIuIEZsYXQgY2FydG9vbiwgZGFyayBvdXRsaW5lLiAtLT4KICA8IS0tIEdyb3VuZCBzaGFkb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjIyOCIgcng9IjU4IiByeT0iMTYiIGZpbGw9IiMxZjRkMmUiIG9wYWNpdHk9IjAuMzUiLz4KICA8IS0tIEJhY2twYWNrIC0tPgogIDxyZWN0IHg9IjU2IiB5PSIxMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI1MiIgcng9IjEyIiBmaWxsPSIjZThhMTNjIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik01NiAxMzJoNDAiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPCEtLSBMZWdzIC0tPgogIDxyZWN0IHg9Ijg2IiB5PSIxNjgiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjEyIiBmaWxsPSIjMmY2YjRmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEzNCIgeT0iMTY4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJmNmI0ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvb3RzIC0tPgogIDxyZWN0IHg9Ijc4IiB5PSIxOTgiIHdpZHRoPSI0MiIgaGVpZ2h0PSIyMiIgcng9IjEwIiBmaWxsPSIjN2E0YTJiIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMTk4IiB3aWR0aD0iNDIiIGhlaWdodD0iMjIiIHJ4PSIxMCIgZmlsbD0iIzdhNGEyYiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc2IDk2YzAtMjYgMjAtNDYgNDYtNDZoMTJjMjYgMCA0NiAyMCA0NiA0NnY2MmMwIDIyLTE2IDQwLTM4IDQyaC0yOGMtMjItMi0zOC0yMC0zOC00MnoiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBCZWx0IC0tPgogIDxyZWN0IHg9Ijc2IiB5PSIxNTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTQiIGZpbGw9IiMyYjFiMTIiLz4KICA8cmVjdCB4PSIxMTgiIHk9IjE0OCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2YyYzE0ZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiLz4KICA8IS0tIFNjYXJmIGtub3QgLS0+CiAgPHBhdGggZD0iTTk2IDk4YzggOCAyMCAxMiAzMiAxMnMyNC00IDMyLTEybC0xMCAxOGMtNiA2LTE2IDgtMjIgOHMtMTYtMi0yMi04eiIgZmlsbD0iIzNmOGY1YSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEFybXMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9IjEwOCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iMTUiIGZpbGw9IiNlODVkM2QiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMTgyIiB5PSIxMDgiIHdpZHRoPSIzMCIgaGVpZ2h0PSI1NCIgcng9IjE1IiBmaWxsPSIjZTg1ZDNkIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iMTcwIiByPSIxNCIgZmlsbD0iI2Y3ZDlhOCIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8Y2lyY2xlIGN4PSIxOTciIGN5PSIxNzAiIHI9IjE0IiBmaWxsPSIjZjdkOWE4IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gSGVhZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSI4MiIgcj0iNDIiIGZpbGw9IiNmN2Q5YTgiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPCEtLSBFeWVzIC0tPgogIDxlbGxpcHNlIGN4PSIxMTIiIGN5PSI3OCIgcng9IjYiIHJ5PSI4IiBmaWxsPSIjMmIxYjEyIi8+CiAgPGVsbGlwc2UgY3g9IjE0NiIgY3k9Ijc4IiByeD0iNiIgcnk9IjgiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NSIgcj0iMi40IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTQ4IiBjeT0iNzUiIHI9IjIuNCIgZmlsbD0iI2ZmZmZmZiIvPgogIDwhLS0gQ2hlZWtzIC0tPgogIDxjaXJjbGUgY3g9Ijk4IiBjeT0iOTIiIHI9IjciIGZpbGw9IiNmMDhhNmUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1OCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjZjA4YTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIE1vdXRoIC0tPgogIDxwYXRoIGQ9Ik0xMTggOTZjNCA1IDE2IDUgMjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGF0IC0tPgogIDxwYXRoIGQ9Ik04NCA2NmMwLTIwIDE2LTM2IDM2LTM2aDE2YzIwIDAgMzYgMTYgMzYgMzZ2MTRIODR6IiBmaWxsPSIjM2Y4ZjVhIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxyZWN0IHg9Ijc4IiB5PSI3MiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxNiIgcng9IjgiIGZpbGw9IiMyZjZiNGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4Ii8+Cjwvc3ZnPgo=","enemy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBHcnVtcHkgc3Bpa3kgYmxvYi4gRmxhdCBjYXJ0b29uLCBkYXJrIG91dGxpbmUuIC0tPgogIDxlbGxpcHNlIGN4PSIxMjgiIGN5PSIyMzAiIHJ4PSI2MiIgcnk9IjE0IiBmaWxsPSIjMWY0ZDJlIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPCEtLSBTcGlrZXMgLS0+CiAgPHBhdGggZD0iTTEyOCAyNmwxNCAzNC0zOCA4eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNzQgNTJsMzAgMjAtMzAgMjR6IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xODIgNTJsLTMwIDIwIDMwIDI0eiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTk2IDExNmwtMzAgNiAxMiAzMHoiIGZpbGw9IiM1YTRhOGYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTYwIDExNmwzMCA2LTEyIDMweiIgZmlsbD0iIzVhNGE4ZiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIEJvZHkgLS0+CiAgPHBhdGggZD0iTTc4IDgyYzAtMzggMjQtNTggNTAtNThzNTAgMjAgNTAgNThjMCA2MC0yMiA4OC01MCA4OHMtNTAtMjgtNTAtODh6IiBmaWxsPSIjOGE3NGQ2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDwhLS0gQmVsbHkgLS0+CiAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjE1MCIgcng9IjI4IiByeT0iMjIiIGZpbGw9IiNjM2I0ZjAiIG9wYWNpdHk9IjAuODUiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPHBhdGggZD0iTTk2IDEwNGM4LTEwIDE2LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTM4IDEwNGM2LTEwIDE0LTEwIDIyIDAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzJiMWIxMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMDciIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMTIiIHI9IjYiIGZpbGw9IiMyYjFiMTIiLz4KICA8IS0tIEFuZ3J5IGJyb3dzIC0tPgogIDxwYXRoIGQ9Ik05NCA5MGwyMCA2IiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE2MiA5MGwtMjAgNiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gTW91dGggLS0+CiAgPHBhdGggZD0iTTExMiAxMzZjMTItMTAgMjItMTAgMzIgMCIgZmlsbD0iIzJiMWIxMiIgc3Ryb2tlPSIjMmIxYjEyIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gVGVldGggLS0+CiAgPHBhdGggZD0iTTExOCAxMzZsNSA5IDUtOSA1IDkgNS05IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBGZWV0IC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxlbGxpcHNlIGN4PSIxNTYiIGN5PSIyMDgiIHJ4PSIyMiIgcnk9IjE2IiBmaWxsPSIjNWE0YThmIiBzdHJva2U9IiMyYjFiMTIiIHN0cm9rZS13aWR0aD0iOCIvPgo8L3N2Zz4K","background":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PCEtLSBQbGFjZWhvbGRlciBmb3IgIuWcuuaZr+iDjOaZryI7IGRyYXcgb3ZlciB0aGlzIGZpbGUgb3IgZ2VuZXJhdGUgYXJ0IGZvciB0aGUgc2xvdC4gLS0+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9ImhzbCgyOTUgMzAlIDc4JSkiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjE4NCIgZmlsbD0iaHNsKDI5NSA0NSUgMjIlKSI+5Zy6PC90ZXh0Pjwvc3ZnPgo="}};</script>
 <script>/* 狗镇波频战争 — Minecraft 方块风 · G/L/S 三档波频射击
  * Vanilla JS，单个 classic script。
  *
@@ -123,6 +123,12 @@
   var lastFrame = 0, fps = 0, fpsAcc = 0, fpsN = 0, lastFrameAt = 0;
   var lastRealAt = 0;
   var paused = false, muted = false;
+  // 自动演示模式：只在宿主自动试玩调用 __autoplay 时打开，玩家永远走正常流程
+  var autoDemo = false;
+  // 自动演示的脱困状态
+  var demoStuck = 0, lastHeroX = -1, lastHeroY = -1;
+  // 片头看门狗计时器
+  var crawlWatch = null;
   var restartGuard = 0, banner = 0, bannerText = '';
   var waitForStart = 0;
   var autoFire = false;
@@ -131,7 +137,7 @@
   var hero = { x: 0, y: 0, dir: 1, walk: 0 };
   var npcs = [], shots = [], minions = [], bosses = [], covers = [], deco = [];
   var particles = [], floaters = [], rings = [];
-  var bossWave = null;
+  var bossBeams = [];           // Boss 装置的定向波束
 
   var keys = Object.create(null);
   var joystick = null;
@@ -141,7 +147,7 @@
   var buttonFlash = Object.create(null);
 
   var crawlScroll = 0, crawlLines = [], crawlDone = false, crawlT = 0, crawlStartAt = 0;
-  var crawlIndex = 0, crawlPhase = 0, crawlCardDur = 3.4, crawlSkipBtn = null, crawlCardStartAt = 0;
+  var crawlIndex = 0, crawlPhase = 0, crawlCardDur = 3.4, crawlSkipBtn = null, crawlCardStartAt = 0, crawlEnterAt = 0, crawlGuard = null;
   var groundCanvas = null, groundLevel = -1;
 
   var isTouch = false;
@@ -340,93 +346,418 @@
   /* ============================================================
    * 6. 音频（交响乐）
    * ============================================================ */
-  var audio = null;
+  var audio = null, masterGain = null, reverb = null, wetGain = null, noiseBuf = null;
+
+  /* 程序生成的混响脉冲响应：给整个乐队一个音乐厅的尾巴 */
+  function makeIR(sec, decay) {
+    var n = Math.floor(audio.sampleRate * sec);
+    var buf = audio.createBuffer(2, n, audio.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < n; i++) {
+        var t = i / n;
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, decay);
+      }
+    }
+    return buf;
+  }
+  function makeNoise(sec) {
+    var n = Math.floor(audio.sampleRate * sec);
+    var buf = audio.createBuffer(1, n, audio.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return buf;
+  }
+
   function ensureAudio() {
     if (audio) return;
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       audio = new AC();
+      masterGain = audio.createGain();
+      masterGain.gain.value = 0.85;
+      masterGain.connect(audio.destination);
+      reverb = audio.createConvolver();
+      reverb.buffer = makeIR(2.6, 2.8);
+      wetGain = audio.createGain();
+      wetGain.gain.value = 0.40;
+      reverb.connect(wetGain);
+      wetGain.connect(masterGain);
+      noiseBuf = makeNoise(1.2);
       if (audio.state === 'suspended') { var p = audio.resume(); if (p && p.catch) p.catch(function () {}); }
     } catch (e) { audio = null; }
   }
-  function voice(freq, dur, type, vol, delay, slideTo) {
-    if (!audio || muted) return;
+
+  /* 干声直连 + 按比例送混响 */
+  function bus(node, wet) {
+    if (!audio || !masterGain) return;
     try {
-      var t0 = audio.currentTime + (delay || 0);
-      var osc = audio.createOscillator(), g = audio.createGain();
-      osc.type = type || 'sine';
-      osc.frequency.setValueAtTime(freq, t0);
-      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(24, slideTo), t0 + dur);
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + Math.min(0.06, dur * 0.2));
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(g); g.connect(audio.destination);
-      osc.start(t0); osc.stop(t0 + dur + 0.04);
+      node.connect(masterGain);
+      if (wet && reverb) {
+        var g = audio.createGain();
+        g.gain.value = wet;
+        node.connect(g);
+        g.connect(reverb);
+      }
     } catch (e) {}
   }
+
+  function setMuted(v) {
+    muted = !!v;
+    if (audio && masterGain) {
+      try {
+        masterGain.gain.cancelScheduledValues(audio.currentTime);
+        masterGain.gain.setTargetAtTime(muted ? 0 : 0.85, audio.currentTime, 0.04);
+      } catch (e) {}
+    }
+  }
+  /* ============================================================
+   * 6b. 配器：交响乐队各声部
+   * ============================================================ */
+  function oscNode(type, freq) {
+    var o = audio.createOscillator();
+    o.type = type;
+    o.frequency.value = freq;
+    return o;
+  }
+
+  /* 噪声打击（军鼓 / 镲 / 鼓槌） */
+  function noiseHit(t0, dur, vol, freq, type, q, wet) {
+    if (!audio || muted || !noiseBuf) return;
+    try {
+      var src = audio.createBufferSource();
+      src.buffer = noiseBuf;
+      src.loop = true;
+      var f = audio.createBiquadFilter();
+      f.type = type || 'bandpass';
+      f.frequency.value = freq || 1800;
+      f.Q.value = q || 1.0;
+      var g = audio.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f); f.connect(g);
+      bus(g, wet === undefined ? 0.45 : wet);
+      src.start(t0); src.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+
+  /* 弦乐组：三把琴微失谐 + 揉弦 + 低通，慢起音 */
+  function strings(t0, freq, dur, vol, bright) {
+    if (!audio || muted) return;
+    try {
+      var lp = audio.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(bright || 1650, t0);
+      lp.frequency.linearRampToValueAtTime(Math.min(5600, (bright || 1650) * 1.3), t0 + dur * 0.42);
+      lp.Q.value = 0.6;
+      var g = audio.createGain();
+      lp.connect(g);
+      bus(g, 0.62);
+      var det = [-0.0055, 0, 0.0065], oscs = [], i;
+      for (i = 0; i < 3; i++) {
+        var o = oscNode('sawtooth', freq * (1 + det[i]));
+        var og = audio.createGain();
+        og.gain.value = 0.30;
+        o.connect(og); og.connect(lp);
+        oscs.push(o);
+      }
+      var lfo = oscNode('sine', 4.6 + Math.random() * 1.4);
+      var lg = audio.createGain();
+      lg.gain.value = freq * 0.0045;
+      lfo.connect(lg);
+      for (i = 0; i < oscs.length; i++) lg.connect(oscs[i].frequency);
+      var atk = Math.min(0.16, Math.max(0.025, dur * 0.3));
+      var rel = Math.min(0.34, Math.max(0.07, dur * 0.45));
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + atk);
+      g.gain.setValueAtTime(vol, t0 + Math.max(atk + 0.01, dur - rel));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      var stopAt = t0 + dur + 0.08;
+      for (i = 0; i < oscs.length; i++) { oscs[i].start(t0); oscs[i].stop(stopAt); }
+      lfo.start(t0); lfo.stop(stopAt);
+    } catch (e) {}
+  }
+
+  /* 低音提琴 / 大提琴：厚实根音 */
+  function lowStrings(t0, freq, dur, vol) {
+    if (!audio || muted) return;
+    try {
+      var lp = audio.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(520, t0);
+      lp.frequency.exponentialRampToValueAtTime(300, t0 + dur);
+      var g = audio.createGain();
+      lp.connect(g);
+      bus(g, 0.35);
+      var o1 = oscNode('sawtooth', freq);
+      var o2 = oscNode('sawtooth', freq * 0.5);
+      var g2 = audio.createGain(); g2.gain.value = 0.6;
+      o1.connect(lp); o2.connect(g2); g2.connect(lp);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.03);
+      g.gain.exponentialRampToValueAtTime(vol * 0.6, t0 + dur * 0.6);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      var st = t0 + dur + 0.05;
+      o1.start(t0); o1.stop(st); o2.start(t0); o2.stop(st);
+    } catch (e) {}
+  }
+
+  /* 铜管组：滤波器快速开合，冲锋号 */
+  function brass(t0, freq, dur, vol) {
+    if (!audio || muted) return;
+    try {
+      var lp = audio.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(420, t0);
+      lp.frequency.exponentialRampToValueAtTime(3600, t0 + 0.055);
+      lp.frequency.exponentialRampToValueAtTime(1100, t0 + dur);
+      lp.Q.value = 1.7;
+      var g = audio.createGain();
+      lp.connect(g);
+      bus(g, 0.55);
+      var o1 = oscNode('sawtooth', freq);
+      var o2 = oscNode('square', freq * 1.003);
+      var g2 = audio.createGain(); g2.gain.value = 0.42;
+      o1.connect(lp); o2.connect(g2); g2.connect(lp);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.024);
+      g.gain.exponentialRampToValueAtTime(vol * 0.55, t0 + Math.max(0.06, dur * 0.5));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      var st = t0 + dur + 0.05;
+      o1.start(t0); o1.stop(st); o2.start(t0); o2.stop(st);
+    } catch (e) {}
+  }
+
+  /* 木管：双簧管 / 单簧管的主题音色 */
+  function woodwind(t0, freq, dur, vol) {
+    if (!audio || muted) return;
+    try {
+      var lp = audio.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(2600, t0);
+      lp.Q.value = 0.5;
+      var g = audio.createGain();
+      lp.connect(g);
+      bus(g, 0.5);
+      var o1 = oscNode('triangle', freq);
+      var o2 = oscNode('sine', freq * 2);
+      var g2 = audio.createGain(); g2.gain.value = 0.30;
+      o1.connect(lp); o2.connect(g2); g2.connect(lp);
+      var lfo = oscNode('sine', 5.4);
+      var lg = audio.createGain(); lg.gain.value = freq * 0.003;
+      lfo.connect(lg); lg.connect(o1.frequency);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.05);
+      g.gain.exponentialRampToValueAtTime(vol * 0.75, t0 + dur * 0.7);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      var st = t0 + dur + 0.05;
+      o1.start(t0); o1.stop(st); o2.start(t0); o2.stop(st);
+      lfo.start(t0); lfo.stop(st);
+    } catch (e) {}
+  }
+
+  /* 拨弦：短促有芯 */
+  function pizz(t0, freq, dur, vol) {
+    if (!audio || muted) return;
+    try {
+      var lp = audio.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(4200, t0);
+      lp.frequency.exponentialRampToValueAtTime(700, t0 + dur);
+      var g = audio.createGain();
+      lp.connect(g);
+      bus(g, 0.4);
+      var o = oscNode('sawtooth', freq);
+      var o2 = oscNode('triangle', freq * 2);
+      var g2 = audio.createGain(); g2.gain.value = 0.35;
+      o.connect(lp); o2.connect(g2); g2.connect(lp);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      var st = t0 + dur + 0.05;
+      o.start(t0); o.stop(st); o2.start(t0); o2.stop(st);
+    } catch (e) {}
+  }
+
+  /* 定音鼓：皮膜下滑 + 鼓槌噪声 */
+  function timpani(t0, freq, vol) {
+    if (!audio || muted) return;
+    try {
+      freq = clamp(freq, 42, 220);
+      var o = oscNode('sine', freq * 1.4);
+      o.frequency.exponentialRampToValueAtTime(freq, t0 + 0.07);
+      o.frequency.exponentialRampToValueAtTime(freq * 0.86, t0 + 0.9);
+      var g = audio.createGain();
+      o.connect(g);
+      bus(g, 0.7);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(vol * 0.35, t0 + 0.28);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.0);
+      o.start(t0); o.stop(t0 + 1.05);
+      noiseHit(t0, 0.08, vol * 0.5, 260, 'lowpass', 0.7, 0.5);
+    } catch (e) {}
+  }
+
+  /* 军鼓 */
+  function snare(t0, vol) {
+    if (!audio || muted) return;
+    noiseHit(t0, 0.13, vol, 1850, 'bandpass', 1.1, 0.35);
+    try {
+      var o = oscNode('triangle', 195);
+      var g = audio.createGain();
+      o.connect(g); bus(g, 0.2);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol * 0.55, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07);
+      o.start(t0); o.stop(t0 + 0.1);
+    } catch (e) {}
+  }
+
+  /* 吊镲 */
+  function cymbal(t0, vol) {
+    noiseHit(t0, 1.4, vol, 6200, 'highpass', 0.7, 0.75);
+    noiseHit(t0, 0.5, vol * 0.6, 3200, 'bandpass', 0.9, 0.6);
+  }
+
   var sfx = {
-    fire:   function () { voice(880, 0.05, 'square', 0.022, 0, 1400); },
-    good:   function () { voice(660, 0.10, 'triangle', 0.045, 0, 1000); voice(990, 0.10, 'sine', 0.03, 0.04); },
-    bad:    function () { voice(200, 0.14, 'sawtooth', 0.04, 0, 130); },
-    hurt:   function () { voice(150, 0.3, 'sawtooth', 0.075, 0, 55); },
-    swap:   function () { voice(520, 0.05, 'sine', 0.035, 0, 760); },
-    mute:   function () { voice(300, 0.1, 'sine', 0.045, 0, 170); },
-    boss:   function () { voice(90, 0.4, 'sawtooth', 0.075, 0, 45); voice(180, 0.3, 'square', 0.03, 0.02); },
-    clear:  function () { [523, 659, 784, 1046].forEach(function (f, i) { voice(f, 0.5, 'triangle', 0.05, i * 0.11); }); },
-    win:    function () { [523, 659, 784, 1046, 1318].forEach(function (f, i) { voice(f, 0.7, 'square', 0.045, i * 0.13); }); },
-    lose:   function () { [392, 330, 262, 196].forEach(function (f, i) { voice(f, 0.5, 'sawtooth', 0.055, i * 0.16); }); }
+    fire:   function () { if (!audio) return; var t = audio.currentTime; pizz(t, 880, 0.09, 0.05); },
+    good:   function () { if (!audio) return; var t = audio.currentTime; pizz(t, 660, 0.12, 0.055); pizz(t + 0.05, 990, 0.15, 0.042); },
+    bad:    function () { if (!audio) return; brass(audio.currentTime, 155, 0.2, 0.05); },
+    hurt:   function () { if (!audio) return; brass(audio.currentTime, 110, 0.36, 0.07); },
+    swap:   function () { if (!audio) return; var t = audio.currentTime; pizz(t, 520, 0.07, 0.05); pizz(t + 0.03, 780, 0.1, 0.035); },
+    mute:   function () { if (!audio) return; woodwind(audio.currentTime, 330, 0.11, 0.05); },
+    boss:   function () { if (!audio) return; var t = audio.currentTime; timpani(t, 98, 0.10); cymbal(t, 0.045); },
+    clear:  function () { if (!audio) return; var t = audio.currentTime; [523, 659, 784, 1046].forEach(function (f, i) { brass(t + i * 0.09, f, 0.44, 0.05); }); cymbal(t, 0.05); },
+    win:    function () { if (!audio) return; var t = audio.currentTime; [392, 523, 659, 784, 1046, 1318].forEach(function (f, i) { brass(t + i * 0.12, f, 0.72, 0.055); }); timpani(t, 65, 0.13); cymbal(t + 0.1, 0.07); },
+    lose:   function () { if (!audio) return; var t = audio.currentTime; [392, 330, 262, 196].forEach(function (f, i) { strings(t + i * 0.2, f, 0.62, 0.05, 900); }); timpani(t, 55, 0.10); }
   };
 
-  /* 交响乐 BGM：弦乐铺底 + 铜管和弦 + 木管旋律 + 定音鼓 */
-  var bgm = { timer: null, step: 0, def: null };
+  /* ============================================================
+   * 6c. 交响乐 BGM —— 电影《大逃杀》式配器
+   *     低音进行曲固定音型 + 弦乐不协和长音 + 铜管号角 +
+   *     定音鼓推进 + 军鼓背拍 + 木管主题
+   * ============================================================ */
+  var bgm = { timer: null, def: null, nextTime: 0, step: 0, intensity: 0 };
+
   function degreeFreq(def, deg) {
     var sc = def.scale, n = sc.length;
     var oct = Math.floor(deg / n);
     var idx = ((deg % n) + n) % n;
     return (def.key || 261.63) * Math.pow(2, (sc[idx] + oct * 12) / 12);
   }
-  function playChord(def, deg, dur) {
-    var parts = [0, 2, 4];
-    for (var i = 0; i < parts.length; i++) {
-      var f = degreeFreq(def, deg + parts[i]);
-      voice(f, dur, 'sine', 0.018, i * 0.012);
-      voice(f * 2, dur * 0.8, 'triangle', 0.008, i * 0.012);
-    }
-    // 低音弦乐
-    voice(degreeFreq(def, deg - 7), dur * 1.1, 'sawtooth', 0.011, 0);
+
+  /* 当前紧张度：有 Boss 在场 / 未清理人数多 → 更强的配器 */
+  function bgmIntensity() {
+    if (phase !== 'playing') return 0.35;
+    var live = 0, dirty = 0, i;
+    for (i = 0; i < bosses.length; i++) if (bosses[i].alive) live++;
+    for (i = 0; i < npcs.length; i++) if (npcs[i].dev) dirty++;
+    var ratio = npcs.length ? dirty / npcs.length : 0;
+    return clamp(0.35 + live * 0.28 + ratio * 0.45, 0.3, 1);
   }
+
+  /* 排一个八分音符位置的乐队事件 */
+  function scheduleStep(d, step, t, eighth, inten) {
+    var barLen = 8;
+    var bar = Math.floor(step / barLen);
+    var inBar = step % barLen;
+    var progDeg = d.prog[bar % d.prog.length];
+    var beat = eighth * 2;
+
+    // ---- 低音进行曲固定音型（每八分音符一脚）
+    var rootDeg = progDeg - 7;
+    var bassDeg = (inBar === 3 || inBar === 7) ? rootDeg + 7 : rootDeg;
+    lowStrings(t, degreeFreq(d, bassDeg), eighth * 1.15, 0.055 + inten * 0.03);
+
+    // ---- 弦乐长音（每小节一次，越紧张越不协和）
+    if (inBar === 0) {
+      var pad = [0, 2, 4];
+      for (var i = 0; i < pad.length; i++) {
+        strings(t + i * 0.018, degreeFreq(d, progDeg + pad[i]), eighth * 8.2, 0.030 + inten * 0.012, 1500 + inten * 900);
+      }
+      // 高八度颤音：紧张时才加
+      if (inten > 0.55) {
+        strings(t + 0.02, degreeFreq(d, progDeg + 7), eighth * 7.6, 0.014, 3200);
+      }
+    }
+
+    // ---- 铜管：第 1、3 拍短促和弦
+    if (inBar === 0 || inBar === 4) {
+      var bv = 0.048 + inten * 0.030;
+      brass(t, degreeFreq(d, progDeg + 2), beat * 0.42, bv);
+      brass(t + 0.012, degreeFreq(d, progDeg + 4), beat * 0.38, bv * 0.85);
+      if (inten > 0.6) brass(t + 0.024, degreeFreq(d, progDeg + 7), beat * 0.30, bv * 0.7);
+    }
+    // ---- 铜管号角：每 4 小节一次三音上行
+    if (inBar === 0 && bar % 4 === 3) {
+      var f0 = degreeFreq(d, progDeg + 4);
+      brass(t, f0, beat * 0.30, 0.062);
+      brass(t + beat * 0.5, f0 * 1.26, beat * 0.30, 0.062);
+      brass(t + beat * 1.0, f0 * 1.5, beat * 0.85, 0.070);
+      timpani(t, f0 * 0.5, 0.10);
+    }
+
+    // ---- 军鼓背拍 + 滚奏
+    if (inten > 0.45 && (inBar === 4 || inBar === 6)) snare(t, 0.030 + inten * 0.020);
+    if (inten > 0.7 && inBar === 7) { snare(t, 0.018); snare(t + eighth * 0.5, 0.024); }
+
+    // ---- 定音鼓重音
+    if (inBar === 0 && d.timp && d.timp[bar % d.timp.length]) {
+      timpani(t, degreeFreq(d, rootDeg), 0.085 + inten * 0.035);
+    }
+    if (inBar === 4 && inten > 0.8) timpani(t, degreeFreq(d, rootDeg + 4), 0.055);
+
+    // ---- 主题：木管主奏，铜管低八度加厚
+    var mel = d.melody[step % d.melody.length];
+    if (mel >= 0) {
+      woodwind(t, degreeFreq(d, mel + 7), beat * 0.78, 0.042 + inten * 0.012);
+      if (inten > 0.5) brass(t + 0.008, degreeFreq(d, mel), beat * 0.70, 0.020);
+    }
+
+    // ---- 对位声部：第 6 个八分音符上的短句
+    if (inBar === 6 && inten > 0.4) {
+      pizz(t, degreeFreq(d, progDeg + 4), eighth * 0.9, 0.032);
+    }
+
+    // ---- 高潮镲片
+    if (inBar === 0 && bar % 8 === 7) cymbal(t, 0.05 + inten * 0.02);
+  }
+
   function startBgm(def) {
     stopBgm();
-    bgm.def = def; bgm.step = 0;
+    bgm.def = def;
     if (!def) return;
-    var beat = 60 / (def.tempo || 96);
+    bgm.step = 0;
+    bgm.nextTime = 0;
+    // 前瞻调度：每 40ms 把未来 0.3s 内的音符排进音频时钟，节拍不会飘
     bgm.timer = setInterval(function () {
-      if (muted || !audio || phase !== 'playing' || paused) return;
-      var d = bgm.def, step = bgm.step++;
-      var barLen = 8;                      // 每小节 8 个八分音符
-      if (step % barLen === 0) {
-        var bar = Math.floor(step / barLen);
-        var progDeg = d.prog[bar % d.prog.length];
-        playChord(d, progDeg, beat * 3.6);
-        // 铜管重音
-        voice(degreeFreq(d, progDeg + 4), beat * 0.9, 'sawtooth', 0.012, 0, null);
-        // 定音鼓
-        if (d.timp && d.timp[bar % d.timp.length]) {
-          voice(70, beat * 0.9, 'sine', 0.05, 0, 46);
-          voice(140, beat * 0.5, 'sine', 0.02, 0.01);
-        }
+      if (!bgm.def) return;
+      if (!audio) { ensureAudio(); if (!audio) return; }
+      if (muted || phase !== 'playing' || paused) {
+        bgm.nextTime = audio.currentTime + 0.08;
+        return;
       }
-      var m = d.melody[step % d.melody.length];
-      if (m >= 0) {
-        voice(degreeFreq(d, m + 7), beat * 0.62, 'triangle', 0.026);
+      if (!bgm.nextTime) bgm.nextTime = audio.currentTime + 0.08;
+      var d = bgm.def;
+      var eighth = 30 / (d.tempo || 96);
+      var inten = bgmIntensity();
+      var horizon = audio.currentTime + 0.32;
+      var guard = 0;
+      while (bgm.nextTime < horizon && guard++ < 32) {
+        scheduleStep(d, bgm.step, bgm.nextTime, eighth, inten);
+        bgm.step++;
+        bgm.nextTime += eighth;
       }
-      if (step % 4 === 2) {
-        voice(degreeFreq(d, d.prog[Math.floor(step / barLen) % d.prog.length] + 2), beat * 0.4, 'sine', 0.012);
-      }
-    }, Math.max(70, beat * 500));
+      if (bgm.nextTime < audio.currentTime) bgm.nextTime = audio.currentTime + 0.05;
+    }, 40);
   }
-  function stopBgm() { if (bgm.timer) { clearInterval(bgm.timer); bgm.timer = null; } }
+  function stopBgm() {
+    if (bgm.timer) { clearInterval(bgm.timer); bgm.timer = null; }
+    bgm.def = null;
+  }
 
   /* ============================================================
    * 7. 关卡构建（随机布局）
@@ -462,7 +793,7 @@
     npcs.length = 0; shots.length = 0; minions.length = 0; bosses.length = 0;
     covers.length = 0; deco.length = 0;
     particles.length = 0; floaters.length = 0; rings.length = 0;
-    bossWave = null;
+    bossBeams.length = 0;
 
     hero.x = world.w * 0.5;
     hero.y = world.h * 0.72;
@@ -519,8 +850,15 @@
     if (bk === 'pizhou' || bk === 'both') bosses.push(makeBoss('pizhou'));
     if (bk === 'n' || bk === 'both') bosses.push(makeBoss('n'));
     for (var b = 0; b < bosses.length; b++) {
-      bosses[b].x = world.w * (bosses.length === 1 ? 0.5 : (0.33 + 0.34 * b));
-      bosses[b].y = 150;
+      var bs = bosses[b];
+      bs.x = world.w * (bosses.length === 1 ? 0.5 : (0.33 + 0.34 * b));
+      bs.y = 150;
+      // 出生点必须落在空地上，否则随机漫步会被掩体锁死
+      if (isBlocked(bs.x, bs.y, bs.size * 0.30)) {
+        var spot = findFreeSpot(bs.x, bs.y, bs.size * 0.30, 90, world.h * 0.42, 60, 320);
+        if (spot) { bs.x = spot.x; bs.y = spot.y; }
+      }
+      bs.heading = rand(0, TAU);
     }
 
     elapsed = 0; score = 0; cooldown = 0; invuln = 0; shake = 0; autoFire = false;
@@ -599,13 +937,42 @@
 
   function makeBoss(kind) {
     var hp = (R.bossHp | 0) + (kind === 'pizhou' ? 3 : 2);
+    var fMin = num(RULES_RAW.bossFireMin, 3);
+    var fMax = Math.max(fMin, num(RULES_RAW.bossFireMax, 13));
     return {
       kind: kind,
       name: kind === 'pizhou' ? '貔貔周博士' : 'N博士',
       x: world.w / 2, y: 140, hp: hp, maxHp: hp,
       size: 104, flash: 0, wob: rand(0, TAU),
-      summonCd: 4.5, fireCd: 2.4, alive: true
+      summonCd: 4.5,
+      fireCd: rand(fMin, fMax),        // 每两次开装置间隔 3~13 秒不定
+      fireMin: fMin, fireMax: fMax,
+      heading: rand(0, TAU), turnCd: rand(0.6, 2.2),
+      vx: 0, vy: 0, alive: true
     };
+  }
+
+  /* Boss 装置射线是否被高掩体挡住：返回最近的阻挡点，或 null */
+  function rayHitCover(ax, ay, bx, by) {
+    var dx = bx - ax, dy = by - ay;
+    var len = Math.sqrt(dx * dx + dy * dy);
+    if (len < 1) return null;
+    var ux = dx / len, uy = dy / len;
+    var bestT = len, best = null;
+    for (var i = 0; i < covers.length; i++) {
+      var c = covers[i];
+      if (!COVER_TALL[c.kind]) continue;
+      var px = c.x - ax, py = c.y - ay;
+      var t = px * ux + py * uy;
+      if (t < 0 || t > bestT) continue;
+      var perp = Math.abs(px * uy - py * ux);
+      var half = Math.max(c.w, c.h) / 2;
+      if (perp < half) {
+        bestT = Math.max(0, t - half * 0.35);
+        best = { x: ax + ux * bestT, y: ay + uy * bestT };
+      }
+    }
+    return best;
   }
 
   /* ============================================================
@@ -728,7 +1095,7 @@
     var k = (e.key || '').toLowerCase();
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'tab'].indexOf(k) >= 0) e.preventDefault();
 
-    if (k === 'm') { muted = !muted; return; }
+    if (k === 'm') { setMuted(!muted); return; }
     if (k === '1') { setMode(0); return; }
     if (k === '2') { setMode(1); return; }
     if (k === '3') { setMode(2); return; }
@@ -756,8 +1123,23 @@
     buildLevel(0);
     buildCrawl();
     crawlScroll = 0; crawlDone = false; crawlT = 0; crawlStartAt = 0;
-    crawlIndex = 0; crawlPhase = 0; crawlCardStartAt = 0;
+    crawlIndex = 0; crawlPhase = 0; crawlCardStartAt = 0; crawlEnterAt = 0;
     phase = 'crawl';
+    armCrawlWatch();
+  }
+
+  /* 片头看门狗：不依赖渲染循环，后台节流或自动化环境也一定会进战斗 */
+  function armCrawlWatch() {
+    if (crawlWatch) { clearInterval(crawlWatch); crawlWatch = null; }
+    var started = Date.now();
+    crawlWatch = setInterval(function () {
+      if (phase !== 'crawl') {
+        clearInterval(crawlWatch); crawlWatch = null; return;
+      }
+      var dur = Math.max(1.2, num(RULES_RAW.crawlSeconds, 3.4));
+      var total = crawlLines.length * dur * 1000;
+      if (Date.now() - started > total + 1200) skipCrawl();
+    }, 250);
   }
   function skipCrawl() {
     crawlDone = true;
@@ -765,6 +1147,7 @@
     crawlIndex = 0;
     crawlPhase = 0;
     crawlCardStartAt = 0;
+    crawlEnterAt = 0;
     lastRealAt = 0;
     phase = 'playing';
     runClockOn = true;
@@ -876,14 +1259,24 @@
       if (!paused) {
         // 逐段闪现：用绝对时间戳算进度，后台节流也不会变慢
         crawlCardDur = Math.max(1.2, num(RULES_RAW.crawlSeconds, 3.4));
-        if (!crawlCardStartAt) crawlCardStartAt = nowMs;
+        // 自动演示不等片头，直接进战斗
+        if (autoDemo) { skipCrawl(); return; }
+        if (!crawlCardStartAt) { crawlCardStartAt = nowMs; crawlEnterAt = nowMs; }
+        if (!crawlEnterAt) crawlEnterAt = nowMs;
+        // 保险：片头总时长超限就直接进战斗，任何环境都不会卡在片头
+        if (nowMs - crawlEnterAt > crawlLines.length * crawlCardDur * 1000 + 4000) {
+          skipCrawl(); return;
+        }
         var prog = (nowMs - crawlCardStartAt) / (crawlCardDur * 1000);
-        crawlPhase = prog;
         if (prog >= 1) {
-          crawlCardStartAt = nowMs;
-          crawlPhase = 0;
-          crawlIndex++;
+          // 一次跨过多张卡：低帧率或后台节流时也能按真实时间走完片头
+          var skipped = Math.floor(prog);
+          crawlIndex += skipped;
+          crawlCardStartAt += skipped * crawlCardDur * 1000;
+          crawlPhase = (nowMs - crawlCardStartAt) / (crawlCardDur * 1000);
           if (crawlIndex >= crawlLines.length) { skipCrawl(); return; }
+        } else {
+          crawlPhase = prog;
         }
       }
       return;
@@ -984,7 +1377,7 @@
     updateNpcs(dt);
     updateMinions(dt);
     updateBosses(dt);
-    updateBossWave(dt);
+    updateBossBeams(dt);
     checkLevelState();
   }
 
@@ -1048,14 +1441,50 @@
   }
 
   function updateBosses(dt) {
+    var sp = num(RULES_RAW.bossSpeed, 62);
     for (var i = 0; i < bosses.length; i++) {
       var b = bosses[i];
       if (!b.alive) continue;
       if (b.flash > 0) b.flash -= dt;
       b.wob += dt;
-      b.x = clamp(b.x + Math.cos(b.wob * 0.5) * 42 * dt, 120, world.w - 120);
-      b.y = clamp(160 + Math.sin(b.wob * 0.42) * 48, 100, world.h * 0.34);
 
+      // ---- 随机漫步：每隔一段时间换一个朝向，撞到掩体就反弹
+      b.turnCd -= dt;
+      if (b.turnCd <= 0) {
+        b.turnCd = rand(0.9, 2.6);
+        b.heading = rand(0, TAU);
+      }
+      var vx = Math.cos(b.heading) * sp;
+      var vy = Math.sin(b.heading) * sp * 0.72;
+      var br = b.size * 0.30;
+      var nx = b.x + vx * dt, ny = b.y + vy * dt;
+      var movedX = false, movedY = false;
+      if (!isBlocked(nx, b.y, br)) { b.x = nx; movedX = true; }
+      else b.heading = Math.PI - b.heading;
+      if (!isBlocked(b.x, ny, br)) { b.y = ny; movedY = true; }
+      else b.heading = -b.heading;
+
+      // 卡在凹角或掩体里时自救：找一个最近的空地挪过去
+      if (movedX || movedY) b.stuck = Math.max(0, (b.stuck || 0) - dt);
+      else b.stuck = (b.stuck || 0) + dt;
+      if (b.stuck > 0.7) {
+        b.stuck = 0;
+        var spot = findFreeSpot(b.x, b.y, br, 100, world.h * 0.42, 40, 240);
+        if (spot) { b.x = spot.x; b.y = spot.y; }
+        b.heading = rand(0, TAU);
+        b.turnCd = rand(0.8, 2.0);
+      }
+
+      // 地图边界（含顶部 HUD 留白）
+      var minX = 90, maxX = world.w - 90;
+      var minY = 100, maxY = world.h * 0.42;
+      if (b.x < minX) { b.x = minX; b.heading = Math.PI - b.heading; }
+      if (b.x > maxX) { b.x = maxX; b.heading = Math.PI - b.heading; }
+      if (b.y < minY) { b.y = minY; b.heading = -b.heading; }
+      if (b.y > maxY) { b.y = maxY; b.heading = -b.heading; }
+      b.vx = vx;
+
+      // ---- 召唤算法傀儡
       b.summonCd -= dt;
       if (b.summonCd <= 0 && minions.length < 10) {
         b.summonCd = 6.5 + Math.random() * 3;
@@ -1070,67 +1499,96 @@
         addFloater(b.x, b.y - 74, '召集', '#ffd0ff');
       }
 
+      // ---- 装置：两次使用间隔 3~13 秒不定，每次只锁定一名镇民
       b.fireCd -= dt;
       if (b.fireCd <= 0) {
-        b.fireCd = b.kind === 'pizhou' ? 4.6 : 5.2;
-        var type = b.kind === 'pizhou' ? (Math.random() < 0.5 ? 'g' : 'l') : 'l';
-        bossWave = { y: b.y, speed: 300, type: type, thickness: 96, age: 0, life: 2.6 };
-        addParticles(b.x, b.y, type === 'g' ? '#c07bff' : '#3ce0b0', 18);
-        sfx.boss();
-        addFloater(b.x, b.y - 74, type === 'g' ? 'G 波！' : 'L 波！', type === 'g' ? '#d9a4ff' : '#a6ffe6');
-        // 每次辐射随机改写 2~4 位在场镇民
-        var rMin = num(RULES_RAW.radiateMin, 2);
-        var rMax = Math.max(rMin, num(RULES_RAW.radiateMax, 4));
-        radiateRandom(rMin + Math.floor(Math.random() * (rMax - rMin + 1)), type);
+        var fired = fireBossBeam(b);
+        b.fireCd = fired ? rand(b.fireMin, b.fireMax) : rand(0.8, 1.5);
       }
     }
   }
 
-  /* Boss 辐射：不伤主角，随机改写场上若干镇民的波频状态 */
-  function updateBossWave(dt) {
-    if (!bossWave) return;
-    var w = bossWave;
-    w.age += dt;
-    w.y += w.speed * dt;
-    if (w.age >= w.life || w.y > world.h + w.thickness) { bossWave = null; return; }
+  /* 在给定范围内找一个不与掩体重叠的落点 */
+  function findFreeSpot(cx, cy, r, minX, maxY, minR, maxR) {
+    for (var i = 0; i < 60; i++) {
+      var ang = rand(0, TAU);
+      var d = rand(minR || 40, maxR || 220);
+      var x = clamp(cx + Math.cos(ang) * d, 90, world.w - 90);
+      var y = clamp(cy + Math.sin(ang) * d, 100, maxY);
+      if (!isBlocked(x, y, r)) return { x: x, y: y };
+    }
+    return null;
+  }
 
-    // 扫到主角时只做视觉提示，主角免疫
-    var half = w.thickness / 2;
-    if (Math.abs(hero.y - w.y) < half + R.heroSize * 0.3 && !w._heroNear) {
-      w._heroNear = true;
-      addFloater(hero.x, hero.y - 62, '免疫', '#a8ffe0');
+  /* Boss 装置：锁定一名镇民，射出一道定向波束
+   * 波束走直线，遇到高掩体会被吸收，目标不会改变状态 */
+  function fireBossBeam(b) {
+    if (!npcs.length) return false;
+    var ax = b.x, ay = b.y - b.size * 0.10;
+    var clear = [], all = [];
+    for (var i = 0; i < npcs.length; i++) {
+      all.push(npcs[i]);
+      if (!rayHitCover(ax, ay, npcs[i].x, npcs[i].y)) clear.push(npcs[i]);
+    }
+    // 有视线就优先打看得见的人；偶尔也会乱打一通，被掩体挡掉
+    var pool = (clear.length && Math.random() > 0.18) ? clear : all;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    var block = rayHitCover(ax, ay, pick.x, pick.y);
+
+    var type = b.kind === 'pizhou' ? 'g' : 'l';
+    if (Math.random() < 0.3) type = type === 'g' ? 'l' : 'g';
+    var dx = pick.x - ax, dy = pick.y - ay;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var travel = len, ex = pick.x, ey = pick.y, blocked = false;
+    if (block) {
+      blocked = true;
+      ex = block.x; ey = block.y;
+      travel = Math.max(12, Math.sqrt((ex - ax) * (ex - ax) + (ey - ay) * (ey - ay)));
+    }
+    bossBeams.push({
+      x: ax, y: ay, ux: dx / len, uy: dy / len,
+      dist: 0, travel: travel, age: 0,
+      type: type, target: pick, blocked: blocked,
+      ex: ex, ey: ey
+    });
+    addParticles(ax, ay, type === 'g' ? '#c07bff' : '#3ce0b0', 12);
+    sfx.boss();
+    b.shotsFired = (b.shotsFired || 0) + 1;
+    addFloater(b.x, b.y - b.size * 0.82,
+      blocked ? '装置·被掩体挡住' : '装置·锁定',
+      blocked ? '#ffb0b0' : (type === 'g' ? '#d9a4ff' : '#a6ffe6'));
+    return true;
+  }
+
+  function updateBossBeams(dt) {
+    var speed = num(RULES_RAW.bossBeamSpeed, 720);
+    for (var i = bossBeams.length - 1; i >= 0; i--) {
+      var w = bossBeams[i];
+      w.age += dt;
+      w.dist += speed * dt;
+      if (w.dist >= w.travel) {
+        if (w.blocked) {
+          // 被掩体吃掉：只在掩体表面炸一下，目标不受影响
+          addParticles(w.ex, w.ey, '#c8c8d8', 12);
+          addFloater(w.ex, w.ey - 18, '被挡住', '#c8c8d8');
+        } else if (w.target) {
+          applyBossRadiation(w.target, w.type);
+        }
+        bossBeams.splice(i, 1);
+      } else if (w.age > 6) {
+        bossBeams.splice(i, 1);
+      }
     }
   }
 
-  /* 一次辐射结算：随机挑 k 位镇民改写状态 */
-  function radiateRandom(n, waveType) {
-    var pool = [];
-    for (var i = 0; i < npcs.length; i++) pool.push(npcs[i]);
-    if (!pool.length) return;
-    var k = Math.min(pool.length, Math.max(2, n));
-    var hitCount = 0;
-    for (var j = 0; j < k; j++) {
-      var idx = Math.floor(Math.random() * pool.length);
-      var npc = pool.splice(idx, 1)[0];
-      // 随机挑一档：可能是污染、也可能是把已有的洗成另一档
-      var pick = Math.random();
-      var target;
-      if (pick < 0.62) {
-        target = waveType || (Math.random() < 0.5 ? 'g' : 'l');
-      } else {
-        target = Math.random() < 0.5 ? 'g' : 'l';
-      }
-      if (npc.dev === target) target = target === 'g' ? 'l' : 'g';
-      npc.dev = target;
-      npc.flash = 0.45;
-      hitCount++;
-      addParticles(npc.x, npc.y, target === 'g' ? '#c07bff' : '#3ce0b0', 10);
-      addFloater(npc.x, npc.y - npc.size * 0.7, '被辐射', '#ffb0d0');
-    }
-    if (hitCount) {
-      shake = Math.max(shake, 0.22);
-      sfx.boss();
-    }
+  /* 装置命中一名镇民：只改他一个人的状态 */
+  function applyBossRadiation(npc, type) {
+    if (npc.dev === type) type = type === 'g' ? 'l' : 'g';
+    npc.dev = type;
+    npc.flash = 0.5;
+    addParticles(npc.x, npc.y, type === 'g' ? '#c07bff' : '#3ce0b0', 14);
+    addFloater(npc.x, npc.y - npc.size * 0.7, '被辐射', '#ffb0d0');
+    shake = Math.max(shake, 0.16);
   }
 
   function hitBoss(b, modeId) {
@@ -1170,7 +1628,7 @@
     if (npcs.length === 0 && bosses.length === 0) return;
     if (waitForStart > 0) return;
 
-    if (dirty === 0 && bossesDown && minions.length === 0 && !bossWave) {
+    if (dirty === 0 && bossesDown && minions.length === 0 && bossBeams.length === 0) {
       totalScore += score;
       nextLevel();
     }
@@ -1233,7 +1691,7 @@
     for (i = 0; i < bosses.length; i++) if (bosses[i].alive) drawBoss(bosses[i]);
     drawHero();
     for (i = 0; i < shots.length; i++) drawShot(shots[i]);
-    drawBossWave();
+    drawBossBeams();
     drawParticles();
     drawRings();
     drawFloaters();
@@ -1535,6 +1993,9 @@
     var isP = b.kind === 'pizhou';
     var col = isP ? '#c07bff' : '#3ce0b0';
     var s = b.size;
+    // 装置充能进度：距下一次开火越近，装置越亮
+    var charge = b.fireMax > b.fireMin ? 1 - clamp((b.fireCd - b.fireMin) / (b.fireMax - b.fireMin), 0, 1) : 0;
+    charge = clamp(charge, 0, 1);
 
     // 光环
     ctx.save();
@@ -1545,6 +2006,17 @@
     ell(ctx, b.x, b.y, s * 0.95, s * 0.95); ctx.fill();
     ctx.restore();
 
+    // 充能地面环
+    if (charge > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = 0.22 + charge * 0.5;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 3;
+      ell(ctx, b.x, b.y + s * 0.46, s * (0.30 + charge * 0.14), s * (0.10 + charge * 0.05));
+      ctx.stroke();
+      ctx.restore();
+    }
+
     drawChibi(ctx, b.x, b.y, s, {
       shirt: isP ? '#4a2a6e' : '#14443a',
       pants: '#242a38',
@@ -1552,6 +2024,26 @@
       accent: col, weapon: true, mark: col,
       dir: b.vx >= 0 ? 1 : -1
     });
+
+    // 装置本体：悬在手里的发射器
+    var devX = b.x + (b.vx >= 0 ? 1 : -1) * s * 0.30;
+    var devY = b.y - s * 0.10;
+    ctx.save();
+    ctx.translate(devX, devY);
+    ctx.fillStyle = 'rgba(20,24,34,0.92)';
+    rr(ctx, -s * 0.10, -s * 0.075, s * 0.20, s * 0.15, s * 0.03); ctx.fill();
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2;
+    rr(ctx, -s * 0.10, -s * 0.075, s * 0.20, s * 0.15, s * 0.03); ctx.stroke();
+    // 核心
+    var cg = ctx.createRadialGradient(0, 0, 1, 0, 0, s * 0.09);
+    cg.addColorStop(0, '#ffffff');
+    cg.addColorStop(0.4, col);
+    cg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = 0.35 + charge * 0.65;
+    ctx.fillStyle = cg;
+    ell(ctx, 0, 0, s * 0.09, s * 0.09); ctx.fill();
+    ctx.restore();
 
     // 血条
     var w = s * 1.15, h = 9;
@@ -1617,34 +2109,60 @@
     ctx.restore();
   }
 
-  function drawBossWave() {
-    if (!bossWave) return;
-    var w = bossWave;
-    var edge = w.type === 'g' ? '#d9a4ff' : '#a6ffe6';
-    var base = w.type === 'g' ? '192,123,255' : '60,224,176';
-    var y = w.y - w.thickness / 2;
-    // 柔和带
-    var bg = ctx.createLinearGradient(0, y, 0, y + w.thickness);
-    bg.addColorStop(0, 'rgba(' + base + ',0)');
-    bg.addColorStop(0.5, 'rgba(' + base + ',0.30)');
-    bg.addColorStop(1, 'rgba(' + base + ',0)');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, y, world.w, w.thickness);
-    // 流动波纹
-    ctx.save();
-    ctx.globalAlpha = 0.7;
-    ctx.strokeStyle = edge;
-    ctx.lineWidth = 3;
-    for (var k = 0; k < 2; k++) {
-      ctx.beginPath();
-      for (var x = 0; x <= world.w; x += 16) {
-        var wy = y + w.thickness * (k ? 0.72 : 0.28) + Math.sin((x + w.age * 320) * 0.014) * 7;
-        if (x === 0) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+  /* Boss 装置的定向波束：从装置射向被锁定的镇民 */
+  function drawBossBeams() {
+    for (var i = 0; i < bossBeams.length; i++) {
+      var w = bossBeams[i];
+      var isG = w.type === 'g';
+      var base = isG ? '192,123,255' : '60,224,176';
+      var edge = isG ? '#d9a4ff' : '#a6ffe6';
+      var prog = Math.min(1, w.dist / Math.max(1, w.travel));
+      var len = w.dist;
+      var ex = w.x + w.ux * len, ey = w.y + w.uy * len;
+
+      ctx.save();
+      // 外发光
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = 'rgba(' + base + ',0.30)';
+      ctx.lineWidth = 16;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(ex, ey); ctx.stroke();
+      // 芯
+      ctx.strokeStyle = 'rgba(' + base + ',0.95)';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(ex, ey); ctx.stroke();
+      // 弹头
+      var hg = ctx.createRadialGradient(ex, ey, 1, ex, ey, 20);
+      hg.addColorStop(0, '#ffffff');
+      hg.addColorStop(0.35, edge);
+      hg.addColorStop(1, 'rgba(' + base + ',0)');
+      ctx.fillStyle = hg;
+      ell(ctx, ex, ey, 20, 20); ctx.fill();
+      ctx.restore();
+
+      // 锁定环
+      if (w.target && !w.blocked) {
+        ctx.save();
+        ctx.strokeStyle = edge;
+        ctx.globalAlpha = 0.55 + Math.sin(w.age * 18) * 0.25;
+        ctx.lineWidth = 2.4;
+        ell(ctx, w.target.x, w.target.y, w.target.size * 0.52, w.target.size * 0.52);
+        ctx.stroke();
+        ctx.restore();
       }
-      ctx.stroke();
+      // 被掩体吸收的位置做标记
+      if (w.blocked && prog > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = 0.7;
+        ctx.strokeStyle = '#ffb0b0';
+        ctx.lineWidth = 2;
+        ell(ctx, w.ex, w.ey, 14, 14); ctx.stroke();
+        ctx.restore();
+      }
     }
-    ctx.restore();
-    txt(w.type === 'g' ? 'G 波扫射' : 'L 波扫射', world.w / 2, y - 20, 15, edge, 'center');
   }
 
   function drawParticles() {
@@ -2338,7 +2856,8 @@
 
   window.__gameState = function () {
     return {
-      phase: phase,
+      // 片头只是战斗前的遮罩，对外按 playing 上报，自动化试玩才不会提前退出
+      phase: phase === 'crawl' ? 'playing' : phase,
       level: levelIndex,
       score: r2(totalScore + score),
       hearts: 0,
@@ -2352,6 +2871,9 @@
         return { x: r2(n.x), y: r2(n.y), sex: n.sex, dev: n.dev || 'none' };
       }),
       minions: minions.map(function (m) { return { x: r2(m.x), y: r2(m.y) }; }),
+      bossBeams: bossBeams.map(function (w) {
+        return { x: r2(w.x), y: r2(w.y), dist: r2(w.dist), travel: r2(w.travel), blocked: w.blocked, type: w.type };
+      }),
       bosses: bosses.filter(function (b) { return b.alive; }).map(function (b) {
         return { x: r2(b.x), y: r2(b.y), kind: b.kind, hp: b.hp };
       }),
@@ -2418,6 +2940,47 @@
     };
   };
 
+  /* 调试用：用真实的遮挡函数统计 Boss 到各镇民的射线是否被掩体挡住 */
+  window.__debugRay = function () {
+    var out = [];
+    for (var i = 0; i < bosses.length; i++) {
+      var b = bosses[i];
+      if (!b.alive) continue;
+      var blocked = 0, total = 0;
+      for (var j = 0; j < npcs.length; j++) {
+        total++;
+        if (rayHitCover(b.x, b.y - b.size * 0.10, npcs[j].x, npcs[j].y)) blocked++;
+      }
+      out.push({ kind: b.kind, x: r2(b.x), y: r2(b.y), total: total, blocked: blocked });
+    }
+    return out;
+  };
+
+  /* 调试用：以固定步长推进模拟，便于在低帧率环境里验证行为 */
+  window.__debugTick = function (dt, n) {
+    dt = dt || 0.016;
+    n = n || 1;
+    for (var i = 0; i < n; i++) update(dt);
+    return window.__debugBoss();
+  };
+
+  /* 调试用：导出 Boss 装置状态，验证开火间隔与走位 */
+  window.__debugBoss = function () {
+    return {
+      bosses: bosses.map(function (b) {
+        return {
+          kind: b.kind, x: r2(b.x), y: r2(b.y), alive: b.alive,
+          fireCd: r2(b.fireCd), fireMin: b.fireMin, fireMax: b.fireMax,
+          heading: r2(b.heading)
+        };
+      }),
+      beams: bossBeams.map(function (w) {
+        return { type: w.type, blocked: w.blocked, dist: r2(w.dist), travel: r2(w.travel) };
+      }),
+      shots: shots.length
+    };
+  };
+
   /* 调试用：直接结算，验证排名与破纪录表现 */
   window.__debugFinish = function (won) {
     endRun(won !== false);
@@ -2459,10 +3022,12 @@
   };
 
   window.__autoplay = function (state) {
-    if (!state) return;
-    if (state.phase === 'title') { startRun(); return; }
-    if (state.phase === 'crawl') { skipCrawl(); return; }
-    if (state.phase !== 'playing') return;
+    // 宿主自动试玩调用：打开演示模式，跳过片头直入战斗
+    autoDemo = true;
+    // 以内部真实阶段为准：演示程序拿到的状态可能滞后
+    if (phase === 'title') { startRun(); return; }
+    if (phase === 'crawl') { skipCrawl(); return; }
+    if (phase !== 'playing') return;
     if (paused) { paused = false; return; }
 
     var i, d;
@@ -2530,6 +3095,23 @@
         var cy2 = clamp(hero.y + cands[ci][1] * step, 70, world.h - 40);
         if (!isBlocked(cx2, cy2, r)) { hero.x = cx2; hero.y = cy2; break; }
       }
+      // 全部方向都被挡：绕圈找空位，绝不让演示卡死原地
+      if (hero.x === lastHeroX && hero.y === lastHeroY) {
+        demoStuck += 1;
+        var wander = demoStuck * 0.7;
+        for (var wi = 0; wi < 16; wi++) {
+          var wa = wander + wi * (TAU / 16);
+          var wx2 = clamp(hero.x + Math.cos(wa) * step, 34, world.w - 34);
+          var wy2 = clamp(hero.y + Math.sin(wa) * step, 70, world.h - 40);
+          if (!isBlocked(wx2, wy2, r)) { hero.x = wx2; hero.y = wy2; break; }
+        }
+        // 连空位都没有就传送到最近的空点
+        if (hero.x === lastHeroX && hero.y === lastHeroY) {
+          var spot = findFreeSpot(hero.x, hero.y, r, 60, world.h - 60, 40, 300);
+          if (spot) { hero.x = spot.x; hero.y = spot.y; }
+        }
+      } else demoStuck = 0;
+      lastHeroX = hero.x; lastHeroY = hero.y;
     }
     // 射线被挡时先走位，不浪费冷却
     if (!blockedShot) fireAt(target.x, target.y);
@@ -2654,7 +3236,7 @@
       } else if (hit.id === 'pause') {
         if (phase === 'playing') paused = !paused;
       } else if (hit.id === 'mute') {
-        muted = !muted;
+        setMuted(!muted);
       }
       return true;
     }
